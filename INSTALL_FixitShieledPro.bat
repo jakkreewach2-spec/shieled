@@ -1,65 +1,94 @@
 @echo off
-chcp 65001 >nul
-title Fixit Shieled Pro - 1-Click Auto Installer
+title Fixit Shieled Pro - 1-Click Installer
 cd /d "%~dp0"
 
 echo ========================================================
-echo   Fixit Shieled Pro - Auto Installer (1-Click Setup)
+echo   Fixit Shieled Pro - Auto Installer
 echo ========================================================
 echo.
 
-:: 1. Check Node.js (auto-install via winget if missing)
+if not exist "package.json" goto NO_EXTRACT
+
 where node >nul 2>nul
-if errorlevel 1 (
-  echo [1/3] ไม่พบ Node.js กำลังติดตั้ง Node.js ให้อัตโนมัติ...
-  where winget >nul 2>nul
-  if errorlevel 1 (
-    echo [!] ไม่พบ winget กรุณาติดตั้ง Node.js จากหน้าเว็บที่เปิดขึ้น แล้วดับเบิลคลิกไฟล์นี้อีกครั้ง
-    start https://nodejs.org
-    pause
-    exit /b 1
-  )
-  winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
-  set "PATH=%PATH%;C:\Program Files\nodejs;%LOCALAPPDATA%\Programs\nodejs"
-  where node >nul 2>nul
-  if errorlevel 1 (
-    echo [!] ติดตั้ง Node.js เสร็จแล้ว กรุณาปิดหน้าต่างนี้แล้วดับเบิลคลิก INSTALL_FixitShieledPro.bat อีกครั้ง
-    pause
-    exit /b 0
-  )
-) else (
-  echo [1/3] พบ Node.js พร้อมใช้งานแล้ว
-)
+if not errorlevel 1 goto NODE_OK
 
-:: 2. Install packages
-if not exist "node_modules" (
-  echo [2/3] กำลังติดตั้งไลบรารีของโปรแกรม (รอสักครู่)...
-  call npm install
-  if errorlevel 1 (
-    echo [X] ติดตั้งแพ็กเกจไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่
-    pause
-    exit /b 1
-  )
-) else (
-  echo [2/3] พบไลบรารีครบแล้ว ข้ามขั้นตอนนี้
-)
+echo [1/3] Node.js not found. Installing Node.js LTS automatically...
+where winget >nul 2>nul
+if errorlevel 1 goto NO_WINGET
 
-:: 3. Build 1-click install.exe and run it
-echo [3/3] กำลังสร้างตัวติดตั้ง install.exe ...
+winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
+set "PATH=%PATH%;C:\Program Files\nodejs;%LOCALAPPDATA%\Programs\nodejs"
+where node >nul 2>nul
+if errorlevel 1 goto RESTART_AFTER_NODE
+
+:NODE_OK
+echo [1/3] Node.js is ready.
+node -v
+
+if exist "node_modules" goto SKIP_NPM
+echo.
+echo [2/3] Installing packages - please wait 1-2 minutes...
+call npm install
+if errorlevel 1 goto NPM_FAIL
+goto BUILD_EXE
+
+:SKIP_NPM
+echo [2/3] Packages already installed.
+
+:BUILD_EXE
+echo.
+echo [3/3] Building install.exe - please wait 2-3 minutes...
 call npm run build:win
-if errorlevel 1 (
-  echo [X] สร้าง install.exe ไม่สำเร็จ
-  pause
-  exit /b 1
-)
+if errorlevel 1 goto BUILD_FAIL
 
 echo.
 echo ========================================================
-echo   สร้างไฟล์เสร็จสมบูรณ์! กำลังเปิด install.exe ให้ติดตั้งทันที...
+echo   SUCCESS! Opening install.exe ...
 echo ========================================================
 if exist "%~dp0release\install.exe" (
   start "" "%~dp0release\install.exe"
 ) else (
   start explorer "%~dp0release"
 )
-timeout /t 4 >nul
+echo.
+echo Done! You can close this window after installation finishes.
+pause
+exit /b 0
+
+:NO_EXTRACT
+echo [ERROR] package.json not found!
+echo Please right-click the ZIP file and select "Extract All..." first.
+echo Do NOT run this file directly inside the ZIP archive.
+echo.
+pause
+exit /b 1
+
+:NO_WINGET
+echo [ERROR] Please install Node.js LTS from https://nodejs.org
+echo After installing Node.js, double-click INSTALL_FixitShieledPro.bat again.
+start https://nodejs.org
+echo.
+pause
+exit /b 1
+
+:RESTART_AFTER_NODE
+echo [INFO] Node.js installation finished.
+echo Please close this window and double-click INSTALL_FixitShieledPro.bat one more time.
+echo.
+pause
+exit /b 0
+
+:NPM_FAIL
+echo.
+echo [ERROR] npm install failed. Please check your internet connection and try again.
+echo.
+pause
+exit /b 1
+
+:BUILD_FAIL
+echo.
+echo [ERROR] Building install.exe failed.
+echo Tip: You can still run the app immediately by double-clicking START_NOW.bat
+echo.
+pause
+exit /b 1

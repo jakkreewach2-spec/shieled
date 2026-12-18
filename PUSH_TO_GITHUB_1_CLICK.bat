@@ -1,53 +1,64 @@
 @echo off
-chcp 65001 >nul
-title Fixit Shieled Pro - 1-Click Push to GitHub
+title Fixit Shieled Pro - Push to GitHub
 cd /d "%~dp0"
 
-echo ========================================================
-echo   Fixit Shieled Pro - อัปโหลดขึ้น GitHub อัตโนมัติ
-echo ========================================================
-echo.
+if not exist "package.json" goto NO_EXTRACT
 
 where git >nul 2>nul
-if errorlevel 1 (
-  echo [!] ไม่พบ Git กำลังติดตั้ง Git ให้อัตโนมัติ...
-  winget install -e --id Git.Git --accept-package-agreements --accept-source-agreements
-  set "PATH=%PATH%;C:\Program Files\Git\cmd"
-  where git >nul 2>nul
-  if errorlevel 1 (
-    echo กรุณาปิดหน้าต่างนี้แล้วดับเบิลคลิก PUSH_TO_GITHUB_1_CLICK.bat อีกครั้ง
-    pause
-    exit /b 0
-  )
-)
+if not errorlevel 1 goto GIT_OK
 
-set /p REPO_URL=วางลิงก์ GitHub Repository ของคุณ (เช่น https://github.com/user/fixit-shieled-pro.git): 
-if "%REPO_URL%"=="" (
-  echo [X] ไม่ได้ใส่ลิงก์ Repository
-  pause
-  exit /b 1
-)
+echo Installing Git automatically...
+where winget >nul 2>nul
+if errorlevel 1 goto NO_GIT
+winget install -e --id Git.Git --accept-package-agreements --accept-source-agreements
+set "PATH=%PATH%;C:\Program Files\Git\cmd"
+where git >nul 2>nul
+if errorlevel 1 goto RESTART_GIT
 
-if not exist ".git" (
-  git init
-  git branch -M main
-)
+:GIT_OK
+echo.
+set /p REPO_URL=Paste your GitHub Repository URL (e.g. https://github.com/user/fixit-shieled-pro.git): 
+if "%REPO_URL%"=="" goto NO_URL
+
+if not exist ".git" git init
+git branch -M main
 git add .
-git commit -m "Upload Fixit Shieled Pro" >nul 2>nul
+git commit -m "Upload Fixit Shieled Pro"
 git remote remove origin >nul 2>nul
 git remote add origin "%REPO_URL%"
-echo กำลังอัปโหลดไฟล์ขึ้น GitHub ...
+echo Uploading to GitHub...
 git push -u origin main --force
-if errorlevel 1 (
-  echo [X] อัปโหลดไม่สำเร็จ กรุณาล็อกอิน GitHub ในหน้าต่างที่เด้งขึ้นมาแล้วลองใหม่
-  pause
-  exit /b 1
-)
+if errorlevel 1 goto PUSH_FAIL
 
 set "ACTIONS_URL=%REPO_URL:.git=%/actions"
 echo.
-echo ========================================================
-echo   อัปโหลดสำเร็จ! กำลังเปิดหน้า GitHub Actions ให้ดาวน์โหลด install.exe
-echo ========================================================
+echo Upload complete! Opening GitHub Actions...
 start "" "%ACTIONS_URL%"
 pause
+exit /b 0
+
+:NO_EXTRACT
+echo [ERROR] Please Extract All files from the ZIP first!
+pause
+exit /b 1
+
+:NO_GIT
+echo [ERROR] Please install Git from https://git-scm.com first.
+start https://git-scm.com
+pause
+exit /b 1
+
+:RESTART_GIT
+echo Git installed. Please close this window and double-click PUSH_TO_GITHUB_1_CLICK.bat again.
+pause
+exit /b 0
+
+:NO_URL
+echo [ERROR] Repository URL cannot be empty.
+pause
+exit /b 1
+
+:PUSH_FAIL
+echo [ERROR] Git push failed. Please sign in to GitHub when prompted and try again.
+pause
+exit /b 1
