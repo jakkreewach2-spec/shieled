@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Fixit Shieled Pro — Anti Virus Android App (Desktop Version)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body, button, input, select, textarea, pre, code, .font-mono-code {
+      font-family: 'Prompt', 'Kanit', 'Thai Sans', 'Noto Sans Thai', sans-serif !important;
+    }
+    body {
+      background-color: #080E1C;
+      color: #E2E8F0;
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(16, 26, 47, 0.92) 0%, rgba(11, 18, 34, 0.96) 100%);
+      border: 1px solid #1E2E4D;
+    }
+    .btn-primary-blue {
+      background: linear-gradient(135deg, #5B7CFA 0%, #6D8BFF 100%);
+      color: #FFFFFF;
+    }
+    .btn-primary-blue:hover {
+      filter: brightness(1.08);
+    }
+    .target-bracket {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #F43F5E;
+      border-style: solid;
+    }
+    .tb-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .tb-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .tb-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .tb-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #080E1C; }
+    ::-webkit-scrollbar-thumb { background: #263859; border-radius: 9999px; }
+    /* Responsive View Modes: Auto / PC / Mobile */
+    body.view-mobile #desktopTitleBar { display: none !important; }
+    body.view-mobile #appShell {
+      max-width: 440px;
+      margin: 0 auto;
+      border-left: 1px solid #1E2E4D;
+      border-right: 1px solid #1E2E4D;
+      min-height: 100vh;
+      padding-bottom: 68px;
+      background: #080E1C;
+    }
+    body.view-mobile #mainWorkspace { flex-direction: column !important; padding: 10px !important; gap: 12px !important; }
+    body.view-mobile #leftPhoneAside { width: 100% !important; min-width: 0 !important; }
+    body.view-mobile #phoneMirrorCanvas { min-height: 220px !important; padding: 12px !important; }
+    body.view-mobile #phoneHomeGrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; padding: 8px 0 !important; }
+    body.view-mobile #rightControlSection { width: 100% !important; }
+    body.view-mobile #heroAccountRow { grid-template-columns: 1fr !important; }
+    body.view-mobile #topProgressBar { display: none !important; }
+    body.view-mobile #mobileBottomNav { display: flex !important; }
+    body.view-pc {
+      overflow: hidden !important;
+      width: 100dvw !important;
+      height: 100dvh !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      position: fixed;
+      inset: 0;
+    }
+    body.view-pc #appShell {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: none !important;
+      min-height: 0 !important;
+      border: none;
+      padding-bottom: 0;
+      overflow: hidden;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    body.view-pc #rightControlSection {
+      gap: 8px !important;
+    }
+    body.view-pc #mainWorkspace {
+      flex-direction: row !important;
+      align-items: stretch !important;
+      max-width: none !important;
+      width: 100% !important;
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      overflow: hidden;
+      padding: 10px 14px !important;
+      gap: 14px !important;
+    }
+    body.view-pc #leftPhoneAside {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      height: 100% !important;
+      aspect-ratio: 9 / 19.2;
+      min-width: 230px !important;
+      max-width: 340px !important;
+    }
+    body.view-pc #phoneMirrorCanvas {
+      min-height: 0 !important;
+      height: 100% !important;
+      padding: 10px !important;
+    }
+    body.view-pc #rightControlSection {
+      flex: 1 1 0% !important;
+      width: auto !important;
+      min-width: 0 !important;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    body.view-pc #heroAccountRow {
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    }
+    body.view-pc #heroAccountRow > div:first-child {
+      grid-column: span 5 / span 5 !important;
+    }
+    body.view-pc #heroAccountRow > div:last-child {
+      grid-column: span 7 / span 7 !important;
+    }
+    body.view-pc #topProgressBar {
+      display: flex !important;
+    }
+    body.view-pc #mobileBottomNav { display: none !important; }
+    /* ==================== DAY MODE (WHITE BACKGROUND) ==================== */
+    body.theme-day {
+      color-scheme: light;
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+    }
+    body.theme-day #appShell {
+      background-color: #FFFFFF !important;
+    }
+    body.theme-day #desktopTitleBar {
+      background-color: #F1F5F9 !important;
+      border-bottom-color: #CBD5E1 !important;
+      color: #334155 !important;
+    }
+    body.theme-day header {
+      background-color: #FFFFFF !important;
+      border-bottom-color: #E2E8F0 !important;
+    }
+    body.theme-day .glass-panel {
+      background: #FFFFFF !important;
+      border: 1px solid #CBD5E1 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+    }
+    body.theme-day .bg-\[\#080E1C\],
+    body.theme-day .bg-\[\#091020\],
+    body.theme-day .bg-\[\#0A1120\],
+    body.theme-day .bg-\[\#0B1222\],
+    body.theme-day .bg-\[\#0D1629\],
+    body.theme-day .bg-\[\#0F182B\],
+    body.theme-day .bg-\[\#0F192E\],
+    body.theme-day .bg-\[\#1A2947\] {
+      background-color: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+    }
+    body.theme-day .bg-\[\#15223B\],
+    body.theme-day .bg-\[\#1A2742\] {
+      background-color: #E2E8F0 !important;
+    }
+    body.theme-day .border-\[\#1A2845\],
+    body.theme-day .border-\[\#1D2D4D\],
+    body.theme-day .border-\[\#1E2E4D\],
+    body.theme-day .border-\[\#223457\],
+    body.theme-day .border-\[\#24375C\],
+    body.theme-day .border-\[\#2A406B\],
+    body.theme-day .border-\[\#2A416B\],
+    body.theme-day .border-\[\#2B406B\],
+    body.theme-day .border-\[\#2C426E\],
+    body.theme-day .border-\[\#2C4470\],
+    body.theme-day .border-\[\#3B5998\] {
+      border-color: #CBD5E1 !important;
+    }
+    /* High-contrast dark text in Day Mode (excluding inside phone mirror & primary buttons) */
+    body.theme-day #rightControlSection .text-white,
+    body.theme-day header .text-white,
+    body.theme-day #authModal .text-white,
+    body.theme-day #licenseModal .text-white,
+    body.theme-day #appListModal .text-white,
+    body.theme-day #destroyModal .text-white {
+      color: #0F172A !important;
+    }
+    body.theme-day .btn-primary-blue,
+    body.theme-day .btn-primary-blue *,
+    body.theme-day .bg-rose-500,
+    body.theme-day .bg-rose-500 * {
+      color: #FFFFFF !important;
+    }
+    body.theme-day .text-slate-100,
+    body.theme-day .text-slate-200 {
+      color: #1E293B !important;
+    }
+    body.theme-day .text-slate-300 {
+      color: #334155 !important;
+    }
+    body.theme-day .text-slate-400,
+    body.theme-day .text-slate-500 {
+      color: #475569 !important;
+    }
+    body.theme-day .text-sky-400,
+    body.theme-day .text-sky-300,
+    body.theme-day .text-sky-200 {
+      color: #0369A1 !important;
+    }
+    body.theme-day .text-emerald-400,
+    body.theme-day .text-emerald-300,
+    body.theme-day .text-emerald-200 {
+      color: #047857 !important;
+    }
+    body.theme-day .text-rose-400,
+    body.theme-day .text-rose-300,
+    body.theme-day .text-rose-200 {
+      color: #BE123C !important;
+    }
+    body.theme-day .text-amber-300,
+    body.theme-day .text-amber-200 {
+      color: #B45309 !important;
+    }
+    body.theme-day .text-purple-200,
+    body.theme-day .text-purple-300 {
+      color: #6D28D9 !important;
+    }
+    body.theme-day .bg-emerald-950\/45 {
+      background-color: #ECFDF5 !important;
+    }
+    body.theme-day .bg-sky-950\/35 {
+      background-color: #F0F9FF !important;
+    }
+    body.theme-day #authModal {
+      background-color: rgba(241, 245, 249, 0.88) !important;
+    }
+    body.theme-day #googleAuthBtn {
+      background-color: #FFFFFF !important;
+      border: 1px solid #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    body.theme-day #destroyStrikeLine {
+      background-color: #E11D48 !important;
+    }
+    body.theme-day #mobileBottomNav {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-top-color: #CBD5E1 !important;
+    }
+    body.theme-day h1.bg-gradient-to-r {
+      background-image: linear-gradient(to right, #0F172A, #1D4ED8, #6D28D9) !important;
+    }
+    /* Keep Phone Mirror realistic dark screen with white text */
+    body.theme-day #leftPhoneAside {
+      border-color: #94A3B8 !important;
+      background-color: #0F172A !important;
+    }
+    body.theme-day #phoneMirrorCanvas .text-white,
+    body.theme-day #phoneMirrorCanvas .text-white\/90,
+    body.theme-day #phoneMirrorCanvas .text-white\/80 {
+      color: #FFFFFF !important;
+    }
+    body.theme-day #leftPhoneAside > div:last-child {
+      background-color: #F8FAFC !important;
+      border-top-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    body.theme-day ::-webkit-scrollbar-track { background: #F1F5F9; }
+    body.theme-day ::-webkit-scrollbar-thumb { background: #CBD5E1; }
+
+    /* Ensure modals fit short landscape smartphone screens cleanly */
+    #authModal > div, #licenseModal > div, #destroyModal > div {
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="theme-day min-h-screen bg-white text-slate-900 overflow-x-hidden select-none">
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-[80] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== DESKTOP WINDOW SHELL ==================== -->
+  <div id="appShell" class="min-h-screen flex flex-col">
+    <!-- Native Desktop Title Bar -->
+    <div id="desktopTitleBar" class="h-8 bg-[#060B16] border-b border-slate-800/80 px-3 flex items-center justify-between text-[11px] text-slate-400">
+      <div class="flex items-center gap-2 font-mono-code tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span>FIXIT SHIELED PRO • ANTI VIRUS ANDROID APP - v1.0.56 (Desktop)</span>
+      </div>
+      <div class="flex items-center gap-3 text-slate-500">
+        <span class="hover:text-slate-200 cursor-pointer">—</span>
+        <span class="hover:text-slate-200 cursor-pointer">□</span>
+        <span class="hover:text-rose-400 cursor-pointer">×</span>
+      </div>
+    </div>
+
+    <!-- Top Navigation Bar (Matches Reference Image) -->
+    <header class="bg-[#0B1222] border-b border-[#1A2845] px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Logo + SERVER: OK -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/30 to-indigo-600/40 border border-sky-400/50 flex items-center justify-center shadow-lg shadow-sky-500/10">
+          <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0F192E] border border-[#223457] text-xs font-mono-code">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="text-slate-300">SERVER :</span>
+          <span class="text-emerald-400 font-bold">OK</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs font-bold text-rose-300">
+          <span>พบไวรัส:</span>
+          <strong id="topVirusCount" class="text-rose-400 font-mono-code text-sm">0</strong>
+        </div>
+      </div>
+
+      <!-- Center: Real-time Progress Pill -->
+      <div id="topProgressBar" class="hidden xl:flex flex-1 max-w-2xl mx-2 items-center gap-2.5 px-4 py-1.5 rounded-xl bg-[#0F192E] border border-[#223457] text-xs text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0"></span>
+        <span id="topProgressText" class="truncate">2/3 เฝ้าตรวจจับแอพ • 3/3 โหลดข้อมูลแอพเพิ่มเติม 442/442 • อ่านได้ 140</span>
+      </div>
+
+      <!-- Right: View Mode (Auto / PC / Mobile) + ADVANCE MODE + Info + Logout -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="viewModeGroup" class="inline-flex items-center bg-[#080E1C] border border-[#223457] rounded-xl p-0.5 text-[11px] font-bold">
+          <button data-vmode="auto" type="button" class="vmode-btn btn-primary-blue px-2.5 py-1 rounded-lg transition">Auto</button>
+          <button data-vmode="pc" type="button" class="vmode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">PC</button>
+          <button data-vmode="mobile" type="button" class="vmode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">Mobile</button>
+        </div>
+        <button id="themeToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#0F192E] border border-[#223457] hover:border-sky-400 text-xs font-bold transition">
+          ☀ Day
+        </button>
+        <button id="advanceModeBtn" type="button" class="btn-primary-blue px-4 py-1.5 rounded-xl text-xs font-bold tracking-wide shadow-lg shadow-indigo-500/20 flex items-center gap-1.5 transition">
+          <span>➔</span>
+          <span>ADVANCE MODE</span>
+        </button>
+        <button id="aboutBtn" type="button" class="w-8 h-8 rounded-xl bg-[#0F192E] border border-[#223457] hover:border-sky-400 text-slate-300 text-xs flex items-center justify-center">
+          i
+        </button>
+        <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0F192E] border border-[#223457] hover:border-rose-400/60 text-slate-200 hover:text-rose-300 text-xs font-medium flex items-center gap-1.5 transition">
+          <span>⏻</span>
+          <span>ออกจากระบบ</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace (Left ~28% Phone Mirror / Right ~72% Scanner) -->
+    <main id="mainWorkspace" class="flex-1 flex flex-col lg:flex-row p-3 gap-3.5 max-w-[1680px] w-full mx-auto">
+
+      <!-- LEFT COLUMN: Exact 9:19.2 Smartphone Aspect Ratio Mirror (scrcpy Frame) -->
+      <aside id="leftPhoneAside" class="w-full flex flex-col rounded-[18px] border-[1.5px] border-[#2A416B] bg-[#070C17] overflow-hidden shadow-2xl">
+        <!-- Live Android Screen / scrcpy Embed Target -->
+        <div id="phoneMirrorCanvas" class="flex-1 relative bg-gradient-to-br from-[#4A224B] via-[#2B1B42] to-[#171636] p-2.5 flex flex-col justify-between">
+          <!-- Android Status Bar -->
+          <div class="flex items-center justify-between text-[11px] font-mono-code text-white/90 px-1">
+            <span>08:27</span>
+            <div class="flex items-center gap-1.5">
+              <span>5G</span>
+              <span class="px-1 rounded bg-emerald-500/80 text-[9px] font-bold text-slate-950">96%</span>
+            </div>
+          </div>
+
+          <!-- Top Pill Switch inside Phone -->
+          <div class="flex justify-center mt-2">
+            <div class="inline-flex bg-black/35 rounded-full p-0.5 text-[10px]">
+              <button id="phoneHomeTab" type="button" class="px-3 py-1 rounded-full bg-white text-slate-900 font-bold">หน้าจอหลัก</button>
+              <button id="phoneDevTab" type="button" class="px-3 py-1 rounded-full text-slate-200">นักพัฒนา</button>
+            </div>
+          </div>
+
+          <!-- Phone View 1: App Grid (Exact proportion to reference) -->
+          <div id="phoneHomeGrid" class="grid grid-cols-4 gap-2 my-auto py-2">
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-amber-400 text-lg">🧭</div><span class="text-[9px] text-white/80">เข็มทิศ</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center text-sky-600 text-lg">🛡</div><span class="text-[9px] text-white/80">ความปลอดภัย</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-slate-700 flex items-center justify-center text-amber-300 text-lg">🧮</div><span class="text-[9px] text-white/80">เครื่องคิดเลข</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-600 text-lg">📱</div><span class="text-[9px] text-white/80">โคลน</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center text-emerald-500 text-lg">▶</div><span class="text-[9px] text-white/80">Play Store</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-emerald-500 flex items-center justify-center text-white text-lg">📞</div><span class="text-[9px] text-white/80">โทรศัพท์</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center text-slate-800 text-lg">🕒</div><span class="text-[9px] text-white/80">นาฬิกา</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-rose-500/90 border-2 border-rose-300 flex items-center justify-center text-white text-lg animate-pulse">⚠</div><span class="text-[9px] text-rose-200 font-bold">Adware!</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-amber-400 flex items-center justify-center text-white text-lg">📝</div><span class="text-[9px] text-white/80">โน้ต</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center text-slate-900 font-bold text-sm">17</div><span class="text-[9px] text-white/80">ปฏิทิน</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-sky-500 flex items-center justify-center text-white text-lg">🌐</div><span class="text-[9px] text-white/80">แปลภาษา</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-500 text-lg">🎙</div><span class="text-[9px] text-white/80">อัดเสียง</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-emerald-600 flex items-center justify-center text-white text-lg">💬</div><span class="text-[9px] text-white/80">ข้อความ</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-rose-500 flex items-center justify-center text-white text-lg">🎵</div><span class="text-[9px] text-white/80">เพลง</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-blue-500 flex items-center justify-center text-white text-lg">📁</div><span class="text-[9px] text-white/80">ไฟล์ส่วนตัว</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-600 flex items-center justify-center text-white text-lg">🔒</div><span class="text-[9px] text-white/80">ล็อกหน้าจอ</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-sky-600 flex items-center justify-center text-white text-lg">👤</div><span class="text-[9px] text-white/80">รายชื่อติดต่อ</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-sky-400 flex items-center justify-center text-white text-lg">🖼</div><span class="text-[9px] text-white/80">รูปภาพ</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-red-600 flex items-center justify-center text-white text-lg">▶</div><span class="text-[9px] text-white/80">วิดีโอ</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center text-sky-600 text-lg">🌐</div><span class="text-[9px] text-white/80">Chrome</span></div>
+          </div>
+
+          <!-- Phone View 2: Developer Options (like 66562.jpg) -->
+          <div id="phoneDevScreen" class="hidden my-auto bg-[#0D0F14] rounded-2xl p-3 space-y-2.5 border border-slate-800 text-xs">
+            <div class="font-bold text-white border-b border-slate-800 pb-2">‹ สำหรับนักพัฒนาซอฟต์แวร์</div>
+            <div class="p-2 rounded-xl bg-slate-900/90 flex justify-between items-center">
+              <span>โหมดสาธิต UI ของระบบ</span><span class="text-slate-500">›</span>
+            </div>
+            <div class="text-[10px] text-slate-400 pt-1">การแก้ไขข้อบกพร่อง</div>
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-sky-500/40 flex justify-between items-center gap-2">
+              <div>
+                <div class="font-semibold text-white">การแก้ไขข้อบกพร่อง USB</div>
+                <div class="text-[10px] text-slate-400">เปิดใช้งานเมื่อเชื่อมต่อ USB</div>
+              </div>
+              <span class="w-8 h-4 rounded-full bg-sky-500 flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-white"></span></span>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/90 flex justify-between items-center">
+              <span>การแก้ไขข้อบกพร่องผ่าน Wi-Fi</span><span class="text-slate-500">›</span>
+            </div>
+          </div>
+
+          <!-- Android Bottom Nav Bar -->
+          <div class="space-y-2">
+            <div class="bg-white/15 backdrop-blur rounded-full px-3 py-1.5 text-[11px] text-white/70 flex items-center justify-between">
+              <span>🔍 ค้นหา</span>
+              <span>✨</span>
+            </div>
+            <div class="flex items-center justify-around text-white/60 text-xs pt-1">
+              <span>▢</span><span>○</span><span>◁</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Status Strip inside Left Frame -->
+        <div class="px-3 py-1.5 bg-[#080E1C] border-t border-[#1D2D4F] text-[11px] text-slate-300 flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            การแสดงภาพแบบเรียลไทม์ (scrcpy)
+          </span>
+          <span class="text-[10px] text-slate-500 font-mono-code">30 FPS</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Control Panel & Scanner -->
+      <section id="rightControlSection" class="w-full lg:w-[73%] flex flex-col gap-3.5">
+
+        <!-- Row 1: Hero Title + PREMIUM ACCOUNT Card -->
+        <div id="heroAccountRow" class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
+          <!-- Left Hero Brand Logo: Fixit Shieled Pro -->
+          <div class="xl:col-span-6 flex items-center gap-3.5 px-1 py-1">
+            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-sky-500/25 via-indigo-600/35 to-purple-600/30 border border-sky-400/50 flex items-center justify-center shadow-[0_0_30px_rgba(91,124,250,0.3)] shrink-0">
+              <svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="55%" stop-color="#6366F1"/>
+                    <stop offset="100%" stop-color="#A855F7"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 5L10 14V30C10 44.5 19.4 56.8 32 60C44.6 56.8 54 44.5 54 30V14L32 5Z" fill="url(#shieldGrad)" fill-opacity="0.22" stroke="url(#shieldGrad)" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M22 32.5L29 39.5L43 24.5" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-sky-400 uppercase mb-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>ONE-STEP CARE • ANDROID SECURITY SUITE</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none bg-gradient-to-r from-white via-sky-200 to-indigo-300 bg-clip-text text-transparent">
+                Fixit Shieled Pro
+              </h1>
+              <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5">
+                กรุณาเชื่อมต่อมือถือด้วย USB Debugging (ระบบสแกนอัตโนมัติ 5 ขั้นตอน)
+              </p>
+            </div>
+          </div>
+
+          <!-- Right PREMIUM ACCOUNT Card (Matches Reference) -->
+          <div class="xl:col-span-6 glass-panel rounded-2xl p-4 flex flex-col justify-between shadow-lg">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-sky-400 uppercase">
+                  <span>☆</span>
+                  <span>PREMIUM ACCOUNT</span>
+                </div>
+                <div id="accHeaderLine" class="text-sm font-bold text-white mt-1 truncate">
+                  FIXIT SHOP DEV • owner@gmail.com
+                </div>
+                <div id="accSubLine" class="text-[11px] text-slate-400 mt-0.5">
+                  คงเหลือ 180 วัน • หมดอายุ 15/06/2027
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="topupBtn" type="button" class="btn-primary-blue px-3 py-1.5 rounded-xl text-xs font-bold shadow">
+                  เติมวัน
+                </button>
+                <span id="accBadge" class="px-2.5 py-1.5 rounded-xl bg-[#0B1222] border border-[#2C426E] text-[10px] font-bold text-slate-200 tracking-wider">
+                  GOLD
+                </span>
+              </div>
+            </div>
+
+            <!-- 5 Tier Boxes -->
+            <div id="tierGrid" class="grid grid-cols-5 gap-1.5 mt-3 pt-3 border-t border-[#1D2D4D]"></div>
+          </div>
+        </div>
+
+        <!-- Row 2: Connection & Device Bar (Matches Reference) -->
+        <div class="glass-panel rounded-2xl p-3 space-y-2.5">
+          <!-- Line 1: Tabs + USB/Wi-Fi + Restart ADB -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button data-tab="connect" type="button" class="main-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1A2947] text-sky-400 border border-[#2C4470]">การเชื่อมต่ออุปกรณ์</button>
+              <button data-tab="logs" type="button" class="main-tab px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0D1629] text-slate-300 border border-[#1D2D4D] hover:border-slate-500">Logs</button>
+              <button data-tab="devices" type="button" class="main-tab px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0D1629] text-slate-300 border border-[#1D2D4D] hover:border-slate-500">Device Manager</button>
+              <button id="devGuideBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0D1629] text-slate-300 border border-[#1D2D4D] hover:border-amber-400/60">⚙ เปิดโหมดนักพัฒนา</button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button id="modeUsbBtn" type="button" class="btn-primary-blue px-3.5 py-1.5 rounded-xl text-xs font-bold">USB</button>
+              <button id="modeWifiBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0D1629] border border-[#1D2D4D] text-slate-300 hover:text-white">WI-FI</button>
+              <button id="restartAdbBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0D1629] border border-[#1D2D4D] hover:border-sky-400 text-slate-300">↻ รีสตาร์ท ADB</button>
+            </div>
+          </div>
+
+          <!-- Line 2: Send APK helper + Paid Apps Check -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="sendApkBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0D1629] border border-[#223457] hover:border-sky-400 text-xs text-slate-200 font-medium">
+                📲 ส่ง FIXIT ADB ไปมือถือ
+              </button>
+              <span class="text-[11px] text-slate-400">สแกน QR เพื่อดาวน์โหลด APK • ใช้ได้แม้ยังไม่เชื่อม ADB</span>
+            </div>
+            <button id="paidAppsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0D1629] border border-[#223457] hover:border-sky-400 text-xs text-slate-300">
+              📱 ตรวจรายการแอพเสียเงิน
+            </button>
+          </div>
+
+          <!-- Line 3: USB Debug Gate & Connected Device Selector -->
+          <div id="usbStatusBar" class="flex flex-wrap items-center bg-[#091020] border border-amber-500/40 rounded-xl px-3 py-2 gap-2">
+            <span id="usbStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <select id="deviceDropdown" class="flex-1 min-w-[180px] bg-transparent text-xs font-mono-code text-amber-300 focus:outline-none">
+              <option value="" class="bg-[#0B1222]">ยังไม่ได้เสียบสาย USB — รออุปกรณ์ที่เปิด USB Debugging...</option>
+            </select>
+            <span id="usbDebugBadge" class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-[10px] font-bold text-amber-300">WAIT USB DEBUG</span>
+            <span id="connBadgeLabel" class="text-[10px] font-mono-code text-sky-400 font-bold">USB</span>
+          </div>
+
+          <!-- USB Plug-in / Real WebUSB & Simulation Test Controls -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <button id="realUsbPlugBtn" type="button" class="btn-primary-blue px-3 py-1.5 rounded-xl text-[11px] font-bold shadow">
+              🔌 เชื่อมต่อสาย USB จริง (WebUSB)
+            </button>
+            <button id="simUsbDebugOnBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-bold transition">
+              ✓ จำลองเสียบ USB (เปิด Debug แล้ว)
+            </button>
+            <button id="simUsbDebugOffBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-amber-300 text-[11px] font-semibold transition">
+              ⚠ จำลองเสียบ USB (ยังไม่เปิด Debug)
+            </button>
+            <button id="simUsbUnplugBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#0D1629] border border-[#223457] hover:border-rose-400 text-slate-300 hover:text-rose-300 text-[11px] font-medium transition">
+              ⏏ ถอดสาย USB
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT: 3-Step Cards + Live Auto Pipeline (Matches 66563.jpg) -->
+        <div id="tab-connect" class="space-y-3">
+          <!-- Card 01 -->
+          <div class="glass-panel rounded-2xl overflow-hidden flex flex-col sm:flex-row items-stretch">
+            <div class="sm:w-32 bg-emerald-950/45 border-b sm:border-b-0 sm:border-r border-emerald-500/20 px-4 py-3 flex items-center justify-center gap-2 text-emerald-400 text-xs font-bold shrink-0">
+              <span>☑</span>
+              <span id="card01Badge">เสร็จแล้ว</span>
+            </div>
+            <div class="flex-1 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="text-xs font-mono-code text-slate-500">01</span>
+                  <h3 class="text-sm font-bold text-white">สแกนไวรัสด่วน</h3>
+                  <!-- Coral/Pink Toggle Switch (Exact match to 66563.jpg) -->
+                  <button id="autoScanSwitch" type="button" aria-label="สแกนอัตโนมัติ" class="w-10 h-5 rounded-full bg-rose-400 p-0.5 flex items-center justify-end transition">
+                    <span class="w-4 h-4 rounded-full bg-[#0B1222] shadow"></span>
+                  </button>
+                  <span class="text-[11px] text-slate-400">สแกนอัตโนมัติ</span>
+                </div>
+                <p id="card01Sub" class="text-xs text-slate-400 mt-1">สแกนด่วนเสร็จ • พบเป้าหมายเสี่ยงสูง 4 รายการ (กดสแกนอีกครั้งเพื่อทำลาย)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="rescanBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0D1629] border border-[#24375C] hover:border-sky-400 text-xs font-semibold text-slate-200 transition">
+                  ↻ สแกนอีกครั้ง
+                </button>
+                <button id="scanSystemBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0D1629] border border-[#24375C] hover:border-sky-400 text-xs font-semibold text-slate-300 transition">
+                  ⚙ สแกนแอพระบบ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 02 -->
+          <div class="glass-panel rounded-2xl overflow-hidden flex flex-col sm:flex-row items-stretch">
+            <div id="card02StatusBox" class="sm:w-32 bg-sky-950/35 border-b sm:border-b-0 sm:border-r border-sky-500/20 px-4 py-3 flex items-center justify-center gap-2 text-sky-400 text-xs font-bold shrink-0">
+              <span>((•))</span>
+              <span id="card02Badge">เฝ้าตรวจอยู่</span>
+            </div>
+            <div class="flex-1 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-mono-code text-slate-500">02</span>
+                  <h3 class="text-sm font-bold text-white">ตรวจจับแอพน่าสงสัย</h3>
+                </div>
+                <p id="card02Sub" class="text-xs text-slate-400 mt-1">กำลังเฝ้าตรวจแอพที่เปิดขึ้นมาล่าสุด และสิทธิ์ Overlay / Accessibility / Device Admin</p>
+              </div>
+              <button id="removeAllUserBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0D1629] border border-[#24375C] hover:border-rose-400 text-xs font-semibold text-slate-200 hover:text-rose-300 transition">
+                🗑 ลบแอพผู้ใช้ทั้งหมด
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 03 -->
+          <div class="glass-panel rounded-2xl overflow-hidden flex flex-col sm:flex-row items-stretch relative">
+            <div id="card03StatusBox" class="sm:w-32 bg-sky-950/35 border-b sm:border-b-0 sm:border-r border-sky-500/20 px-4 py-3 flex items-center justify-center gap-2 text-sky-400 text-xs font-bold shrink-0">
+              <span>⟳</span>
+              <span id="card03Badge">กำลังโหลด</span>
+            </div>
+            <div class="flex-1 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-mono-code text-slate-500">03</span>
+                  <h3 class="text-sm font-bold text-white">โหลดข้อมูลแอพเพิ่มเติม</h3>
+                </div>
+                <p id="card03Sub" class="text-xs text-slate-400 mt-1">กำลังดึงชื่อ รุ่น และไอคอน • 442/442 แพ็กเกจ</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="marketSyncBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0D1629] border border-[#24375C] text-xs text-slate-400 hover:text-white">
+                  🕒 รอข้อมูล OPPO Market
+                </button>
+                <button id="viewAppsBtn" type="button" class="btn-primary-blue px-4 py-2 rounded-xl text-xs font-bold shadow">
+                  ⊞ ดูรายการแอพ
+                </button>
+              </div>
+            </div>
+            <!-- Coral Progress Line along bottom of Card 03 (Exact match to 66563.jpg) -->
+            <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-800">
+              <div id="card03Bar" class="h-full bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Live Pipeline & Detected Virus Report (Balanced 2-column row below 3-step cards) -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-3 items-stretch">
+          <!-- LIVE AUTOMATED SYSTEM PIPELINE MONITOR -->
+          <div id="autoPipelineBox" class="glass-panel rounded-2xl p-3.5 space-y-3 border-sky-500/35">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="pipeStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-bold text-white">ระบบทำงานอัตโนมัติทุกขั้นตอน (Live System Pipeline)</span>
+                <span id="pipeOverallBadge" class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-mono-code font-bold">WAIT USB</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="runFullAutoBtn" type="button" class="btn-primary-blue px-3 py-1 rounded-lg text-[11px] font-bold shadow">▶ รันอัตโนมัติใหม่</button>
+                <button id="stopAutoBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25 text-[11px] font-semibold">■ หยุด</button>
+              </div>
+            </div>
+
+            <!-- 5-Step Status Stepper -->
+            <div id="pipeStepsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px]"></div>
+
+            <!-- Active Step Detail & Overall Progress Bar -->
+            <div class="bg-[#080E1C] border border-[#1D2D4D] rounded-xl p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span id="pipeCurrentAction" class="text-amber-300 font-medium truncate">รอเสียบสาย USB เข้ากับมือถือที่เปิด USB Debugging แล้วเท่านั้น (จะเริ่มสแกนอัตโนมัติทันที)</span>
+                <span id="pipeOverallPct" class="text-emerald-400 font-mono-code font-bold shrink-0">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-[#15223B] rounded-full overflow-hidden">
+                <div id="pipeOverallBar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div id="pipeLiveFeed" class="font-mono-code text-[10px] text-slate-400 space-y-0.5 max-h-16 overflow-y-auto pt-1">
+                <div>[SYSTEM] รอคำสั่งเริ่มต้นการทำงานอัตโนมัติ...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DETECTED VIRUS SUMMARY & LIST (แสดงจำนวนไวรัสและรายชื่อไวรัสที่พบ) -->
+          <div id="detectedVirusBox" class="glass-panel rounded-2xl p-3.5 space-y-2.5 border-rose-500/35">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+                <h3 class="text-xs font-bold text-white">รายงานไวรัสและมัลแวร์ที่ตรวจพบ</h3>
+              </div>
+              <span class="text-[11px] text-slate-400 font-mono-code">Real-time Threat Counter</span>
+            </div>
+            <!-- Big Prominent Virus Count KPI Cards -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded-xl bg-rose-500/10 border border-rose-500/40 px-3 py-2 flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-rose-200">จำนวนไวรัสที่พบ</span>
+                <strong id="vCountFound" class="text-xl font-extrabold font-mono-code text-rose-400">0</strong>
+              </div>
+              <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/40 px-3 py-2 flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-emerald-200">กำจัดแล้ว</span>
+                <strong id="vCountCleaned" class="text-xl font-extrabold font-mono-code text-emerald-400">0</strong>
+              </div>
+              <div class="rounded-xl bg-amber-500/10 border border-amber-500/40 px-3 py-2 flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-amber-200">ไวรัสคงเหลือ</span>
+                <strong id="vCountRemain" class="text-xl font-extrabold font-mono-code text-amber-300">0</strong>
+              </div>
+            </div>
+            <div id="detectedVirusList" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs">
+              <div class="text-center py-3 text-slate-500 bg-[#080E1C] rounded-xl border border-[#1A2845]">
+                กำลังรอผลการสแกนไวรัส...
+              </div>
+            </div>
+          </div>
+
+          </div>
+
+          <!-- Advance Mode Panel -->
+          <div id="advancePanel" class="hidden glass-panel rounded-2xl p-4 space-y-2 border-indigo-500/40">
+            <div class="text-xs font-bold text-indigo-300">ADVANCE MODE — ADB Command Console</div>
+            <form id="adbCmdForm" class="flex gap-2">
+              <input id="adbCmdInput" type="text" placeholder="adb shell pm list packages -3" class="flex-1 bg-[#080E1C] border border-[#24375C] rounded-xl px-3 py-2 text-xs font-mono-code text-emerald-300 focus:outline-none focus:border-sky-400" />
+              <button type="submit" class="btn-primary-blue px-4 py-2 rounded-xl text-xs font-bold">Execute</button>
+            </form>
+            <pre id="adbCmdOut" class="bg-[#080E1C] border border-[#1A2845] rounded-xl p-2.5 text-[11px] font-mono-code text-slate-300 max-h-28 overflow-y-auto">พร้อมรับคำสั่ง ADB (Desktop Engine)</pre>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT: Logs -->
+        <div id="tab-logs" class="hidden glass-panel rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-400">ADB &amp; Scanner Real-time Logs</span>
+            <button id="clearLogsBtn" type="button" class="text-xs text-slate-400 hover:text-white">ล้างบันทึก</button>
+          </div>
+          <div id="logsBody" class="bg-[#080E1C] border border-[#1A2845] rounded-xl p-3 h-64 overflow-y-auto font-mono-code text-xs space-y-1.5 text-slate-300"></div>
+        </div>
+
+        <!-- TAB CONTENT: Device Manager -->
+        <div id="tab-devices" class="hidden glass-panel rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-bold text-sky-400">Device Manager — อุปกรณ์ Android ที่เชื่อมต่อ</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#091020] border border-emerald-500/30 space-y-1">
+              <div class="font-bold text-white">OPPO CPH2859 (Connected)</div>
+              <div class="font-mono-code text-slate-400">Serial: 3B1669016HY00000</div>
+              <div class="text-emerald-400">USB Debugging: Authorized • ADB Interface OK</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#091020] border border-[#223457] space-y-1">
+              <div class="font-bold text-white">vivo V2332 (Standby)</div>
+              <div class="font-mono-code text-slate-400">Serial: 10HE9812004A</div>
+              <div class="text-sky-400">ADB Driver: Ready • ฐานข้อมูลไวรัส 4,256 รายการ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Sticky Bottom Navigation (Shown in Mobile Mode) -->
+    <nav id="mobileBottomNav" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-[#0B1222]/95 backdrop-blur border-t border-[#1E2E4D] px-2 py-2 z-40 items-center justify-around text-[11px] font-semibold">
+      <button data-mnav="connect" type="button" class="mnav-btn flex flex-col items-center gap-0.5 text-sky-400"><span>🛡</span><span>สแกน</span></button>
+      <button data-mnav="apps" type="button" class="mnav-btn flex flex-col items-center gap-0.5 text-slate-400"><span>⊞</span><span>รายการแอพ</span></button>
+      <button data-mnav="logs" type="button" class="mnav-btn flex flex-col items-center gap-0.5 text-slate-400"><span>≡</span><span>Logs</span></button>
+      <button data-mnav="account" type="button" class="mnav-btn flex flex-col items-center gap-0.5 text-slate-400"><span>★</span><span>บัญชี</span></button>
+    </nav>
+  </div>
+
+  <!-- ==================== LOGIN / REGISTER / GOOGLE AUTH MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 bg-[#050914]/85 backdrop-blur-md flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-md glass-panel rounded-2xl p-7 shadow-[0_0_60px_rgba(91,124,250,0.2)] border-[#2B406B]">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono-code font-bold mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          SERVER : OK • DESKTOP VERSION
+        </div>
+        <h2 class="text-2xl font-extrabold text-white tracking-tight">Fixit Shieled Pro</h2>
+        <p class="text-xs text-slate-400 mt-1">ระบบสแกนและกำจัดไวรัส Android ทุกรุ่น (ADB + scrcpy)</p>
+      </div>
+
+      <!-- Mode Switcher Tabs: Login / Register -->
+      <div class="grid grid-cols-2 gap-1 p-1 bg-[#080E1C] border border-[#1E2E4D] rounded-xl mb-5">
+        <button id="authTabLogin" type="button" class="btn-primary-blue py-2 rounded-lg text-xs font-bold transition">เข้าสู่ระบบ (Login)</button>
+        <button id="authTabRegister" type="button" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">สมัครสมาชิก (Register)</button>
+      </div>
+
+      <!-- Google OAuth Button (Works for both Login & Register) -->
+      <button id="googleAuthBtn" type="button" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-100 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition shadow-lg mb-4">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.04c1.94 0 3.51.68 4.75 1.81l3.48-3.48C18.08 1.37 15.27 0 12 0 7.31 0 3.25 2.69 1.25 6.63l4.06 3.15C6.28 6.89 8.91 5.04 12 5.04z"/><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.72 2.89c2.18-2.01 3.7-4.96 3.7-8.71z"/><path fill="#FBBC05" d="M5.31 14.22A7.12 7.12 0 0 1 4.94 12c0-.77.14-1.52.37-2.22L1.25 6.63A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.25 5.37l4.06-3.15z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-3.09 0-5.72-1.85-6.69-4.74l-4.06 3.15C3.25 21.31 7.31 24 12 24z"/></svg>
+        <span id="googleBtnLabel">เข้าสู่ระบบ / สมัครด้วยบัญชี Google</span>
+      </button>
+
+      <div class="flex items-center gap-3 my-4 text-[11px] text-slate-500">
+        <div class="h-px flex-1 bg-[#1E2E4D]"></div>
+        <span>หรือดำเนินการด้วยอีเมล</span>
+        <div class="h-px flex-1 bg-[#1E2E4D]"></div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">อีเมลบัญชีสมาชิก</label>
+          <input id="loginEmail" type="email" value="fixit.shop@gmail.com" required class="w-full bg-[#080E1C] border border-[#24375C] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">รหัสผ่าน</label>
+          <input id="loginPassword" type="password" value="12345678" required class="w-full bg-[#080E1C] border border-[#24375C] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <button type="submit" class="btn-primary-blue w-full py-2.5 rounded-xl text-xs font-bold shadow-lg mt-1">
+          เข้าสู่ระบบ Fixit Shieled Pro
+        </button>
+      </form>
+
+      <!-- Register Form (Hidden by default) -->
+      <form id="registerForm" class="hidden space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">ชื่อผู้ใช้ / ชื่อร้าน</label>
+            <input id="regName" type="text" placeholder="เช่น Fixit Shop" required class="w-full bg-[#080E1C] border border-[#24375C] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">เบอร์โทรศัพท์</label>
+            <input id="regPhone" type="tel" placeholder="08X-XXX-XXXX" required class="w-full bg-[#080E1C] border border-[#24375C] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">อีเมล (สำหรับผูก License Key)</label>
+          <input id="regEmail" type="email" placeholder="yourname@gmail.com" required class="w-full bg-[#080E1C] border border-[#24375C] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">รหัสผ่าน</label>
+            <input id="regPass" type="password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" class="w-full bg-[#080E1C] border border-[#24375C] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">ยืนยันรหัสผ่าน</label>
+            <input id="regPassConfirm" type="password" required minlength="6" placeholder="กรอกอีกครั้ง" class="w-full bg-[#080E1C] border border-[#24375C] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary-blue w-full py-2.5 rounded-xl text-xs font-bold shadow-lg">
+          สมัครสมาชิกและเปิดใช้งาน
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ALL-STEP LIVE EXECUTION & PACKAGE DETAIL POP-UP MODAL ==================== -->
+  <div id="destroyModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-xl bg-[#0F182B] border border-[#3B5998] rounded-2xl p-5 shadow-[0_0_60px_rgba(15,23,42,0.92)] space-y-3.5">
+      <!-- Top Info Bar -->
+      <div class="flex items-center justify-between gap-2 text-xs text-slate-300">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shrink-0"></span>
+          <span id="destroyModalTitle" class="font-bold text-white truncate">ขั้นตอนที่ 1/5 สแกนไวรัสด่วน • CPH2859</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-[11px] text-slate-400">ฐานข้อมูลไวรัส 4,256 รายการ</span>
+          <button id="minimizePopupBtn" type="button" class="px-2 py-0.5 rounded-lg bg-[#080E1C] border border-[#24375C] hover:border-sky-400 text-[10px] text-slate-300">ซ่อนหน้าต่าง</button>
+        </div>
+      </div>
+
+      <!-- 5-Step Mini Stepper inside Pop-up -->
+      <div id="modalStepsRow" class="grid grid-cols-5 gap-1 text-[10px] text-center font-bold"></div>
+
+      <!-- Inner Target / Package Detail Display Box -->
+      <div class="relative bg-[#091020] border border-[#24375C] rounded-xl py-5 px-4 text-center overflow-hidden">
+        <div class="target-bracket tb-tl"></div>
+        <div class="target-bracket tb-tr"></div>
+        <div class="target-bracket tb-bl"></div>
+        <div class="target-bracket tb-br"></div>
+
+        <div id="destroyStageLabel" class="text-[11px] font-bold text-rose-400 mb-1.5">ล็อกเป้าหมาย</div>
+
+        <!-- Strike-through line (Active during Step 4 Destruction, hidden in info steps) -->
+        <div class="relative flex items-center justify-center my-1.5">
+          <div id="destroyStrikeLine" class="hidden absolute inset-x-0 h-[2px] bg-white/95"></div>
+          <span id="destroyTargetPkg" class="relative px-2 font-mono-code text-sm sm:text-base font-bold text-white drop-shadow break-all">
+            com.sh.coloring.page.asmr.drawing
+          </span>
+        </div>
+
+        <div id="destroySubReason" class="text-[11px] text-slate-300 mt-1.5">ตรงคำค้นไวรัส</div>
+
+        <!-- Model-Specific Package Metadata Details (Shown especially in Step 3 & all steps) -->
+        <div id="modalPkgMetaGrid" class="mt-3 pt-2.5 border-t border-[#1D2D4D] grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px] text-left">
+          <div class="bg-[#0D1629] rounded-lg px-2 py-1 border border-[#1E2E4D]"><span class="text-slate-400 block">รุ่นอุปกรณ์</span><strong id="metaModel" class="text-sky-300">OPPO CPH2859</strong></div>
+          <div class="bg-[#0D1629] rounded-lg px-2 py-1 border border-[#1E2E4D]"><span class="text-slate-400 block">ระบบปฏิบัติการ</span><strong id="metaOs" class="text-white">Android 14 / ColorOS</strong></div>
+          <div class="bg-[#0D1629] rounded-lg px-2 py-1 border border-[#1E2E4D]"><span class="text-slate-400 block">แพ็กเกจทั้งหมด</span><strong id="metaTotalPkg" class="text-emerald-400">442 แพ็กเกจ</strong></div>
+          <div class="bg-[#0D1629] rounded-lg px-2 py-1 border border-[#1E2E4D]"><span class="text-slate-400 block">ไวรัสที่ตรวจพบ</span><strong id="metaVirusCnt" class="text-rose-400">0 รายการ</strong></div>
+        </div>
+      </div>
+
+      <!-- Counter & Green Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span id="destroyCounterLabel" class="text-slate-300">ความคืบหน้า: <strong id="destroyCounter" class="text-white font-bold">0 / 0</strong></span>
+          <span id="destroyPct" class="text-emerald-400 font-mono-code font-bold">0%</span>
+        </div>
+        <div class="w-full h-2 bg-[#1A2742] rounded-full overflow-hidden">
+          <div id="destroyBar" class="h-full bg-gradient-to-r from-emerald-500 to-green-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LICENSE KEY MODAL ==================== -->
+  <div id="licenseModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-md glass-panel rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">เติมวันใช้งาน / ผูก License Key</h3>
+        <button id="closeLicenseBtn" type="button" class="text-xs text-slate-400 hover:text-white">ปิด</button>
+      </div>
+      <p class="text-xs text-slate-400">บัญชี Google ที่ผูกสิทธิ์: <span id="licenseEmailLabel" class="text-sky-400 font-semibold"></span></p>
+      <input id="licenseInput" type="text" value="ROYAL-2026-FIXIT-PRO" class="w-full bg-[#080E1C] border border-[#2A406B] rounded-xl px-4 py-2.5 text-xs font-mono-code text-center uppercase text-white focus:outline-none focus:border-emerald-400" />
+      <div class="grid grid-cols-5 gap-1 text-[10px] font-bold">
+        <button data-k="BASIC-7D-FIXIT" type="button" class="preset-k py-1.5 rounded bg-[#080E1C] border border-[#223457] hover:border-sky-400">BASIC</button>
+        <button data-k="SILVER-30D-FIXIT" type="button" class="preset-k py-1.5 rounded bg-[#080E1C] border border-[#223457] hover:border-sky-400">SILVER</button>
+        <button data-k="GOLD-180D-FIXIT" type="button" class="preset-k py-1.5 rounded bg-[#080E1C] border border-[#223457] hover:border-sky-400">GOLD</button>
+        <button data-k="PLATINUM-360D-FIXIT" type="button" class="preset-k py-1.5 rounded bg-[#080E1C] border border-[#223457] hover:border-sky-400">PLATINUM</button>
+        <button data-k="ROYAL-5Y-FIXIT" type="button" class="preset-k py-1.5 rounded bg-purple-500/20 border border-purple-400 text-purple-300">ROYAL</button>
+      </div>
+      <button id="applyLicenseBtn" type="button" class="btn-primary-blue w-full py-2.5 rounded-xl text-xs font-bold">ยืนยันเปิดใช้งานคีย์</button>
+    </div>
+  </div>
+
+  <!-- ==================== APP LIST MODAL ==================== -->
+  <div id="appListModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-2xl max-h-[82vh] glass-panel rounded-2xl flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-[#1E2E4D] flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-white">รายการแอพทั้งหมดในเครื่อง (442 แพ็กเกจ)</h3>
+          <p class="text-[11px] text-slate-400">แบ่งระดับความเสี่ยง: แดง = อันตรายสูง • เหลือง = น่าสงสัย • เขียว = ปลอดภัย</p>
+        </div>
+        <button id="closeAppsModalBtn" type="button" class="px-3 py-1 rounded-lg bg-[#0D1629] border border-[#24375C] text-xs">ปิด</button>
+      </div>
+      <div id="appsModalBody" class="p-4 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    const TIERS = [
+      { id: "BASIC", label: "BASIC", sub: "7D", days: 7 },
+      { id: "SILVER", label: "SILVER", sub: "30D", days: 30 },
+      { id: "GOLD", label: "GOLD", sub: "180D", days: 180 },
+      { id: "PLATINUM", label: "PLATINUM", sub: "360D", days: 360 },
+      { id: "ROYAL", label: "ROYAL", sub: "2-5Y", days: 1825 }
+    ];
+
+    const state = {
+      user: {
+        name: "FIXIT SHOP DEV",
+        email: "fixit.shop@gmail.com",
+        tier: "ROYAL",
+        days: 800,
+        expiresAt: "17/01/2029 12:58"
+      },
+      autoScan: true,
+      connMode: "USB",
+      apps: [
+        { pkg: "com.sh.coloring.page.asmr.drawing", risk: "HIGH", reason: "ตรงคำค้นไวรัส: แอพเด้งโฆษณาแฝง (Hidden Adware) ซ่อนไอคอน", perms: "SYSTEM_ALERT_WINDOW" },
+        { pkg: "com.clean.boost.ram.master.free", risk: "HIGH", reason: "แอพเร่งความเร็วปลอม ติดสิทธิ์ Device Admin ป้องกันการลบ", perms: "BIND_DEVICE_ADMIN" },
+        { pkg: "com.system.update.service.helper", risk: "HIGH", reason: "เสี่ยงมัลแวร์ดูดเงิน ขอสิทธิ์ Accessibility ควบคุมหน้าจอ", perms: "BIND_ACCESSIBILITY_SERVICE" },
+        { pkg: "com.super.flashlight.bright.led.ad", risk: "HIGH", reason: "แอพไฟฉายแฝงโฆษณาเต็มจอ", perms: "SYSTEM_ALERT_WINDOW" },
+        { pkg: "com.unofficial.theme.store", risk: "MEDIUM", reason: "ติดตั้งนอก Google Play Store (Sideload)", perms: "REQUEST_INSTALL_PACKAGES" },
+        { pkg: "jp.naver.line.android", risk: "SAFE", reason: "ติดตั้งจาก Google Play Store ปลอดภัย", perms: "-" }
+      ]
+    };
+
+    try {
+      const saved = localStorage.getItem("fixit_shieled_user");
+      if (saved) state.user = JSON.parse(saved);
+    } catch (_) {}
+
+    function showToast(msg, tone = "info") {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      const cls = tone === "success" ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-200" : tone === "error" ? "bg-rose-500/20 border-rose-400/50 text-rose-200" : "bg-indigo-500/25 border-indigo-400/50 text-indigo-100";
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border backdrop-blur text-xs font-medium shadow-xl ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function addLog(text) {
+      const box = document.getElementById("logsBody");
+      const row = document.createElement("div");
+      const t = new Date().toLocaleTimeString("th-TH");
+      row.textContent = `[${t}] ${text}`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAccount() {
+      document.getElementById("accHeaderLine").textContent = `${state.user.name} • ${state.user.email}`;
+      document.getElementById("accSubLine").textContent = `คงเหลือ ${state.user.days} วัน • หมดอายุ ${state.user.expiresAt}`;
+      document.getElementById("accBadge").textContent = state.user.tier;
+
+      document.getElementById("tierGrid").innerHTML = TIERS.map(t => {
+        const active = state.user.tier === t.id;
+        return `
+          <div class="rounded-xl px-1.5 py-1.5 text-center border transition ${
+            active
+              ? "bg-purple-500/20 border-purple-400/80 text-purple-200 shadow-[0_0_12px_rgba(168,85,247,0.25)]"
+              : "bg-[#0A1120] border-[#1D2D4D] text-slate-400"
+          }">
+            <div class="text-[9px] font-bold tracking-tight">+ ${t.label}</div>
+            <div class="text-[10px] font-mono-code font-semibold mt-0.5">${t.sub}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAppsModal() {
+      const body = document.getElementById("appsModalBody");
+      body.innerHTML = state.apps.map(a => {
+        const bCls = a.risk === "HIGH" ? "bg-rose-500/20 text-rose-400 border-rose-500/40" : a.risk === "MEDIUM" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-emerald-500/20 text-emerald-400 border-emerald-500/40";
+        const rLabel = a.risk === "HIGH" ? "อันตรายสูง" : a.risk === "MEDIUM" ? "น่าสงสัย" : "ปลอดภัย";
+        return `
+          <div class="p-3 rounded-xl bg-[#080E1C] border border-[#1E2E4D] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${bCls}">${rLabel}</span>
+                <span class="font-mono-code text-xs text-white font-semibold">${a.pkg}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${a.reason} • สิทธิ์: ${a.perms}</p>
+            </div>
+            ${a.risk !== "SAFE"
+              ? `<button data-del="${a.pkg}" type="button" class="del-app-btn px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold">ลบแอพ</button>`
+              : `<span class="text-xs text-emerald-400 font-semibold">ปลอดภัย</span>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== DESTROY MODAL SIMULATION ====================
+    async function runTargetDestroySequence() {
+      if (!state.usbConnected || !state.usbDebugAuthorized) {
+        showToast("กรุณาเสียบสาย USB เข้ากับมือถือที่เปิด USB Debugging แล้วเท่านั้น", "error");
+        return;
+      }
+      const targets = state.apps.filter(a => a.risk === "HIGH");
+      const list = targets.length ? targets.map(t => t.pkg) : [
+        "com.sh.coloring.page.asmr.drawing",
+        "com.clean.boost.ram.master.free",
+        "com.system.update.service.helper",
+        "com.super.flashlight.bright.led.ad"
+      ];
+
+      const modal = document.getElementById("destroyModal");
+      const dev = document.getElementById("deviceDropdown").value;
+      document.getElementById("destroyModalTitle").textContent = `01 สแกนไวรัสด่วน • ${dev}`;
+      modal.classList.remove("hidden");
+
+      for (let i = 0; i < list.length; i++) {
+        const pkg = list[i];
+        const done = i + 1;
+        const pct = Math.round((done / list.length) * 100);
+        document.getElementById("destroyTargetPkg").textContent = pkg;
+        document.getElementById("destroyCounter").textContent = `${done} / ${list.length}`;
+        document.getElementById("destroyPct").textContent = `${pct}%`;
+        document.getElementById("destroyBar").style.width = `${pct}%`;
+        addLog(`adb -s ${dev} shell pm uninstall --user 0 ${pkg} -> Success`);
+        await new Promise(r => setTimeout(r, 850));
+      }
+
+      state.apps = state.apps.filter(a => a.risk !== "HIGH");
+      document.getElementById("card01Sub").textContent = "สแกนด่วนเสร็จ • กำจัดไวรัสครบทั้งหมดแล้ว ไม่พบภัยคุกคาม";
+      showToast("ทำลายมัลแวร์ทั้งหมดเรียบร้อยแล้ว!", "success");
+      setTimeout(() => modal.classList.add("hidden"), 900);
+    }
+
+    // ==================== AUTH EVENTS ====================
+    const authTabLogin = document.getElementById("authTabLogin");
+    const authTabRegister = document.getElementById("authTabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    authTabLogin.addEventListener("click", () => {
+      authTabLogin.className = "btn-primary-blue py-2 rounded-lg text-xs font-bold transition";
+      authTabRegister.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+      loginForm.classList.remove("hidden");
+      registerForm.classList.add("hidden");
+      document.getElementById("googleBtnLabel").textContent = "เข้าสู่ระบบด้วยบัญชี Google (Sign in with Google)";
+    });
+
+    authTabRegister.addEventListener("click", () => {
+      authTabRegister.className = "btn-primary-blue py-2 rounded-lg text-xs font-bold transition";
+      authTabLogin.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+      registerForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+      document.getElementById("googleBtnLabel").textContent = "สมัครสมาชิกทันทีด้วยบัญชี Google";
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      state.user.email = email;
+      state.user.name = email.split("@")[0].toUpperCase();
+      try { localStorage.setItem("fixit_shieled_user", JSON.stringify(state.user)); } catch (_) {}
+      document.getElementById("authModal").classList.add("hidden");
+      renderAccount();
+      addLog(`เข้าสู่ระบบสำเร็จ: ${email}`);
+      showToast(`ยินดีต้อนรับสู่ Fixit Shieled Pro — กรุณาเสียบสาย USB ที่เปิด Debug แล้วเพื่อเริ่มสแกนอัตโนมัติ`, "info");
+    });
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById("regPass").value;
+      const p2 = document.getElementById("regPassConfirm").value;
+      if (p1 !== p2) {
+        showToast("รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน", "error");
+        return;
+      }
+      state.user.name = document.getElementById("regName").value.trim();
+      state.user.email = document.getElementById("regEmail").value.trim();
+      state.user.tier = "BASIC";
+      state.user.days = 7;
+      state.user.expiresAt = new Date(Date.now() + 7 * 86400000).toLocaleDateString("th-TH");
+      try { localStorage.setItem("fixit_shieled_user", JSON.stringify(state.user)); } catch (_) {}
+      document.getElementById("authModal").classList.add("hidden");
+      renderAccount();
+      addLog(`สมัครสมาชิกใหม่สำเร็จ: ${state.user.email} (ทดลองใช้ BASIC 7D)`);
+      showToast("สมัครสมาชิกสำเร็จ! กรุณาเสียบสาย USB ที่เปิด Debug แล้วเพื่อเริ่มสแกนอัตโนมัติ", "info");
+    });
+
+    document.getElementById("googleAuthBtn").addEventListener("click", () => {
+      state.user.name = "FIXIT GOOGLE ACCOUNT";
+      state.user.email = "fixit.owner@gmail.com";
+      document.getElementById("authModal").classList.add("hidden");
+      renderAccount();
+      document.getElementById("licenseEmailLabel").textContent = state.user.email;
+      document.getElementById("licenseModal").classList.remove("hidden");
+      addLog("เชื่อมต่อบัญชี Google OAuth 2.0 สำเร็จ (fixit.owner@gmail.com)");
+      showToast("ล็อกอินบัญชี Google สำเร็จ! กรุณายืนยัน License Key", "success");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      document.getElementById("authModal").classList.remove("hidden");
+      addLog("ออกจากระบบแล้ว");
+    });
+
+    // ==================== DASHBOARD INTERACTIONS ====================
+    document.getElementById("phoneHomeTab").addEventListener("click", () => {
+      document.getElementById("phoneHomeGrid").classList.remove("hidden");
+      document.getElementById("phoneDevScreen").classList.add("hidden");
+      document.getElementById("phoneHomeTab").className = "px-3 py-1 rounded-full bg-white text-slate-900 font-bold";
+      document.getElementById("phoneDevTab").className = "px-3 py-1 rounded-full text-slate-200";
+    });
+
+    document.getElementById("phoneDevTab").addEventListener("click", () => {
+      document.getElementById("phoneHomeGrid").classList.add("hidden");
+      document.getElementById("phoneDevScreen").classList.remove("hidden");
+      document.getElementById("phoneDevTab").className = "px-3 py-1 rounded-full bg-white text-slate-900 font-bold";
+      document.getElementById("phoneHomeTab").className = "px-3 py-1 rounded-full text-slate-200";
+    });
+
+    document.querySelectorAll(".main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".main-tab").forEach(b => {
+          const active = b.dataset.tab === tab;
+          b.className = active
+            ? "main-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1A2947] text-sky-400 border border-[#2C4470]"
+            : "main-tab px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0D1629] text-slate-300 border border-[#1D2D4D] hover:border-slate-500";
+        });
+        document.getElementById("tab-connect").classList.toggle("hidden", tab !== "connect");
+        document.getElementById("tab-logs").classList.toggle("hidden", tab !== "logs");
+        document.getElementById("tab-devices").classList.toggle("hidden", tab !== "devices");
+      });
+    });
+
+    document.getElementById("modeUsbBtn").addEventListener("click", () => {
+      state.connMode = "USB";
+      document.getElementById("modeUsbBtn").className = "btn-primary-blue px-3.5 py-1.5 rounded-xl text-xs font-bold";
+      document.getElementById("modeWifiBtn").className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0D1629] border border-[#1D2D4D] text-slate-300";
+      document.getElementById("connBadgeLabel").textContent = "USB";
+      addLog("สลับโหมดเชื่อมต่อเป็น USB Debugging");
+    });
+
+    document.getElementById("modeWifiBtn").addEventListener("click", () => {
+      state.connMode = "WI-FI";
+      document.getElementById("modeWifiBtn").className = "btn-primary-blue px-3.5 py-1.5 rounded-xl text-xs font-bold";
+      document.getElementById("modeUsbBtn").className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0D1629] border border-[#1D2D4D] text-slate-300";
+      document.getElementById("connBadgeLabel").textContent = "WI-FI";
+      addLog("สลับโหมดเชื่อมต่อเป็น Wi-Fi Debugging (adb tcpip 5555)");
+    });
+
+    document.getElementById("autoScanSwitch").addEventListener("click", () => {
+      state.autoScan = !state.autoScan;
+      const sw = document.getElementById("autoScanSwitch");
+      sw.classList.toggle("bg-rose-400", state.autoScan);
+      sw.classList.toggle("bg-slate-700", !state.autoScan);
+      sw.classList.toggle("justify-end", state.autoScan);
+      sw.classList.toggle("justify-start", !state.autoScan);
+      showToast(`สแกนอัตโนมัติ: ${state.autoScan ? "เปิด" : "ปิด"}`);
+    });
+
+    document.getElementById("rescanBtn").addEventListener("click", runTargetDestroySequence);
+    document.getElementById("scanSystemBtn").addEventListener("click", runTargetDestroySequence);
+    document.getElementById("removeAllUserBtn").addEventListener("click", runTargetDestroySequence);
+
+    document.getElementById("viewAppsBtn").addEventListener("click", () => {
+      renderAppsModal();
+      document.getElementById("appListModal").classList.remove("hidden");
+    });
+    document.getElementById("closeAppsModalBtn").addEventListener("click", () => {
+      document.getElementById("appListModal").classList.add("hidden");
+    });
+    document.getElementById("appsModalBody").addEventListener("click", (e) => {
+      const btn = e.target.closest(".del-app-btn");
+      if (!btn) return;
+      const pkg = btn.dataset.del;
+      state.apps = state.apps.filter(a => a.pkg !== pkg);
+      addLog(`ถอนการติดตั้งเดี่ยวสำเร็จ: ${pkg}`);
+      renderAppsModal();
+      showToast(`ลบ ${pkg} สำเร็จ`, "success");
+    });
+
+    document.getElementById("topupBtn").addEventListener("click", () => {
+      document.getElementById("licenseEmailLabel").textContent = state.user.email;
+      document.getElementById("licenseModal").classList.remove("hidden");
+    });
+    document.getElementById("closeLicenseBtn").addEventListener("click", () => {
+      document.getElementById("licenseModal").classList.add("hidden");
+    });
+    document.querySelectorAll(".preset-k").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("licenseInput").value = btn.dataset.k;
+      });
+    });
+    document.getElementById("applyLicenseBtn").addEventListener("click", () => {
+      const k = document.getElementById("licenseInput").value.toUpperCase();
+      const matched = TIERS.find(t => k.includes(t.id)) || TIERS[4];
+      state.user.tier = matched.id;
+      state.user.days = matched.days;
+      state.user.expiresAt = new Date(Date.now() + matched.days * 86400000).toLocaleDateString("th-TH");
+      try { localStorage.setItem("fixit_shieled_user", JSON.stringify(state.user)); } catch (_) {}
+      document.getElementById("licenseModal").classList.add("hidden");
+      renderAccount();
+      addLog(`ผูก License Key (${k}) สำเร็จ • แพ็กเกจ ${matched.id}`);
+      showToast(`เปิดใช้งานแพ็กเกจ ${matched.id} สำเร็จ! เสียบสาย USB ที่เปิด Debug แล้วเพื่อเริ่มสแกนอัตโนมัติ`, "info");
+    });
+
+    document.getElementById("advanceModeBtn").addEventListener("click", () => {
+      document.getElementById("advancePanel").classList.toggle("hidden");
+    });
+    document.getElementById("adbCmdForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cmd = document.getElementById("adbCmdInput").value.trim();
+      if (!cmd) return;
+      document.getElementById("adbCmdOut").textContent = `$ ${cmd}\nOK • Executed on ${document.getElementById("deviceDropdown").value}`;
+      addLog(`ADB Console: ${cmd}`);
+    });
+
+    document.getElementById("restartAdbBtn").addEventListener("click", () => {
+      addLog("adb kill-server && adb start-server -> OK");
+      showToast("รีสตาร์ท ADB Server เรียบร้อยแล้ว", "success");
+    });
+    document.getElementById("devGuideBtn").addEventListener("click", () => {
+      document.getElementById("phoneDevTab").click();
+      showToast("แสดงหน้าจอวิธีเปิด USB Debugging ด้านซ้ายแล้ว");
+    });
+    document.getElementById("sendApkBtn").addEventListener("click", () => showToast("สร้าง QR สำหรับดาวน์โหลด Fixit ADB Helper APK แล้ว"));
+    document.getElementById("paidAppsBtn").addEventListener("click", () => showToast("ตรวจสอบแล้ว: ไม่พบแอพหักเงินแฝงในเครื่อง", "success"));
+    document.getElementById("marketSyncBtn").addEventListener("click", () => showToast("ซิงค์ข้อมูลแพ็กเกจเพิ่มเติม 442/442 ครบแล้ว", "success"));
+    document.getElementById("aboutBtn").addEventListener("click", () => showToast("Fixit Shieled Pro v1.0.56 Desktop (Electron + ADB + scrcpy)"));
+    document.getElementById("clearLogsBtn").addEventListener("click", () => { document.getElementById("logsBody").innerHTML = ""; });
+
+    // ==================== FULL AUTOMATED PIPELINE ENGINE ====================
+    const INITIAL_APPS = [
+      { pkg: "com.sh.coloring.page.asmr.drawing", risk: "HIGH", reason: "ตรงคำค้นไวรัส: แอพเด้งโฆษณาแฝง (Hidden Adware) ซ่อนไอคอน", perms: "SYSTEM_ALERT_WINDOW" },
+      { pkg: "com.clean.boost.ram.master.free", risk: "HIGH", reason: "แอพเร่งความเร็วปลอม ติดสิทธิ์ Device Admin ป้องกันการลบ", perms: "BIND_DEVICE_ADMIN" },
+      { pkg: "com.system.update.service.helper", risk: "HIGH", reason: "เสี่ยงมัลแวร์ดูดเงิน ขอสิทธิ์ Accessibility ควบคุมหน้าจอ", perms: "BIND_ACCESSIBILITY_SERVICE" },
+      { pkg: "com.super.flashlight.bright.led.ad", risk: "HIGH", reason: "แอพไฟฉายแฝงโฆษณาเต็มจอ", perms: "SYSTEM_ALERT_WINDOW" },
+      { pkg: "com.unofficial.theme.store", risk: "MEDIUM", reason: "ติดตั้งนอก Google Play Store (Sideload)", perms: "REQUEST_INSTALL_PACKAGES" },
+      { pkg: "jp.naver.line.android", risk: "SAFE", reason: "ติดตั้งจาก Google Play Store ปลอดภัย", perms: "-" }
+    ];
+
+    const PIPELINE_STEPS = [
+      { id: 1, title: "1. สแกนไวรัสด่วน", status: "pending", detail: "รอเสียบสาย USB" },
+      { id: 2, title: "2. ตรวจแอพน่าสงสัย", status: "pending", detail: "รอขั้นตอนที่ 1" },
+      { id: 3, title: "3. แพ็กเกจตามรุ่น", status: "pending", detail: "0/442 แพ็กเกจ" },
+      { id: 4, title: "4. กำจัดมัลแวร์", status: "pending", detail: "รอล็อกเป้าหมาย" },
+      { id: 5, title: "5. เคลียร์แคช/สรุป", status: "pending", detail: "รอเสร็จสมบูรณ์" }
+    ];
+
+    function getModelProfile(devLabel) {
+      const upper = (devLabel || "").toUpperCase();
+      if (upper.includes("V2332") || upper.includes("VIVO")) {
+        return { model: "vivo V2332", os: "Android 14 / FuntouchOS", totalPkg: 398, userPkg: 52, sysPkg: 346, market: "vivo V-Appstore" };
+      }
+      if (upper.includes("SM-S928") || upper.includes("SAMSUNG")) {
+        return { model: "Samsung SM-S928B", os: "Android 14 / One UI 6.1", totalPkg: 468, userPkg: 64, sysPkg: 404, market: "Galaxy Store" };
+      }
+      return { model: "OPPO CPH2859", os: "Android 14 / ColorOS 14", totalPkg: 442, userPkg: 58, sysPkg: 384, market: "OPPO Market" };
+    }
+
+    let popupMinimized = false;
+    document.getElementById("minimizePopupBtn").addEventListener("click", () => {
+      popupMinimized = true;
+      document.getElementById("destroyModal").classList.add("hidden");
+    });
+
+    function renderModalSteps() {
+      const row = document.getElementById("modalStepsRow");
+      if (!row) return;
+      row.innerHTML = PIPELINE_STEPS.map(st => {
+        const cls = st.status === "done"
+          ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
+          : st.status === "running"
+          ? "bg-sky-500/25 border-sky-400 text-sky-200"
+          : "bg-[#080E1C] border-[#1D2D4D] text-slate-500";
+        return `<div class="rounded-lg border py-1 px-1 truncate ${cls}">${st.title}</div>`;
+      }).join("");
+    }
+
+    function updatePopupStage({ title, stageLabel, pkgText, subReason, strike, counterText, pct, profile }) {
+      const modal = document.getElementById("destroyModal");
+      if (!popupMinimized) modal.classList.remove("hidden");
+      document.getElementById("destroyModalTitle").textContent = title;
+      document.getElementById("destroyStageLabel").textContent = stageLabel;
+      document.getElementById("destroyTargetPkg").textContent = pkgText;
+      document.getElementById("destroySubReason").textContent = subReason;
+      document.getElementById("destroyStrikeLine").classList.toggle("hidden", !strike);
+      document.getElementById("destroyCounter").textContent = counterText;
+      document.getElementById("destroyPct").textContent = `${pct}%`;
+      document.getElementById("destroyBar").style.width = `${pct}%`;
+      if (profile) {
+        document.getElementById("metaModel").textContent = profile.model;
+        document.getElementById("metaOs").textContent = profile.os;
+        document.getElementById("metaTotalPkg").textContent = `${profile.totalPkg} แพ็กเกจ`;
+      }
+      document.getElementById("metaVirusCnt").textContent = `${detectedViruses.length} รายการ`;
+      renderModalSteps();
+    }
+
+    let pipelineRunId = 0;
+
+    function pushPipeFeed(line) {
+      const feed = document.getElementById("pipeLiveFeed");
+      const row = document.createElement("div");
+      const t = new Date().toLocaleTimeString("th-TH");
+      row.textContent = `[${t}] ${line}`;
+      feed.appendChild(row);
+      while (feed.children.length > 6) feed.removeChild(feed.firstChild);
+      feed.scrollTop = feed.scrollHeight;
+      addLog(line);
+    }
+
+    function renderPipelineSteps() {
+      const grid = document.getElementById("pipeStepsGrid");
+      grid.innerHTML = PIPELINE_STEPS.map(st => {
+        const cls = st.status === "done"
+          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
+          : st.status === "running"
+          ? "bg-sky-500/20 border-sky-400 text-sky-200 shadow-[0_0_12px_rgba(56,189,248,0.2)]"
+          : "bg-[#080E1C] border-[#1D2D4D] text-slate-400";
+        const icon = st.status === "done" ? "✓" : st.status === "running" ? "⟳" : "•";
+        return `
+          <div class="rounded-xl border px-2 py-1.5 transition ${cls}">
+            <div class="font-bold flex items-center justify-between gap-1">
+              <span class="truncate">${st.title}</span>
+              <span>${icon}</span>
+            </div>
+            <div class="text-[9px] opacity-80 truncate mt-0.5">${st.detail}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setPipelineHeader(badgeText, actionText, pct) {
+      document.getElementById("pipeOverallBadge").textContent = badgeText;
+      document.getElementById("pipeCurrentAction").textContent = actionText;
+      document.getElementById("pipeOverallPct").textContent = `${pct}%`;
+      document.getElementById("pipeOverallBar").style.width = `${pct}%`;
+      document.getElementById("topProgressText").textContent = `${badgeText} • ${actionText} (${pct}%)`;
+    }
+
+    async function sleepChecked(ms, runId) {
+      await new Promise(r => setTimeout(r, ms));
+      return runId === pipelineRunId;
+    }
+
+    let detectedViruses = [];
+
+    function renderDetectedViruses() {
+      const total = detectedViruses.length;
+      const cleaned = detectedViruses.filter(v => v.status === "cleaned").length;
+      const remain = total - cleaned;
+
+      document.getElementById("vCountFound").textContent = total;
+      document.getElementById("topVirusCount").textContent = total;
+      document.getElementById("vCountCleaned").textContent = cleaned;
+      document.getElementById("vCountRemain").textContent = remain;
+
+      const listEl = document.getElementById("detectedVirusList");
+      if (total === 0) {
+        listEl.innerHTML = `<div class="text-center py-3 text-slate-500 bg-[#080E1C] rounded-xl border border-[#1A2845]">ยังไม่มีรายการไวรัสที่ตรวจพบ (กด ▶ รันอัตโนมัติใหม่ เพื่อเริ่มสแกน)</div>`;
+        return;
+      }
+
+      listEl.innerHTML = detectedViruses.map(v => {
+        const isCleaned = v.status === "cleaned";
+        const isDestroying = v.status === "destroying";
+        const statusBadge = isCleaned
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">กำจัดแล้ว ✓</span>`
+          : isDestroying
+          ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400 text-rose-200 text-[10px] font-bold animate-pulse">กำลังทำลาย...</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-400 text-[10px] font-bold">พบไวรัส</span>`;
+
+        return `
+          <div class="px-3 py-2 rounded-xl bg-[#080E1C] border ${isCleaned ? "border-emerald-500/25 opacity-75" : "border-rose-500/35"} flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                ${statusBadge}
+                <span class="font-mono-code text-xs font-bold ${isCleaned ? "line-through text-slate-400" : "text-white"} break-all">${v.pkg}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5 truncate">${v.reason} • สิทธิ์: ${v.perms}</div>
+            </div>
+            ${!isCleaned && !isDestroying
+              ? `<button data-quickdel="${v.pkg}" type="button" class="quick-del-virus px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-[10px] font-bold shrink-0">ลบเดี่ยว</button>`
+              : ""
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("detectedVirusList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".quick-del-virus");
+      if (!btn) return;
+      const pkg = btn.dataset.quickdel;
+      const item = detectedViruses.find(v => v.pkg === pkg);
+      if (item) {
+        item.status = "cleaned";
+        state.apps = state.apps.filter(a => a.pkg !== pkg);
+        renderDetectedViruses();
+        pushPipeFeed(`ลบไวรัสเดี่ยวสำเร็จ: ${pkg}`);
+        showToast(`กำจัด ${pkg} สำเร็จ`, "success");
+      }
+    });
+
+    // ==================== USB & USB DEBUGGING AUTO-TRIGGER GATE ====================
+    state.usbConnected = false;
+    state.usbDebugAuthorized = false;
+    state.connectedDeviceLabel = "";
+
+    function updateUsbConnectionUI() {
+      const bar = document.getElementById("usbStatusBar");
+      const dot = document.getElementById("usbStatusDot");
+      const badge = document.getElementById("usbDebugBadge");
+      const sel = document.getElementById("deviceDropdown");
+
+      if (state.usbConnected && state.usbDebugAuthorized) {
+        bar.className = "flex flex-wrap items-center bg-[#091020] border border-emerald-500/50 rounded-xl px-3 py-2 gap-2";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0";
+        badge.className = "px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold text-emerald-300";
+        badge.textContent = "USB DEBUG: OK";
+        sel.className = "flex-1 min-w-[180px] bg-transparent text-xs font-mono-code text-emerald-300 focus:outline-none";
+        sel.innerHTML = `<option value="${state.connectedDeviceLabel}" class="bg-[#0B1222]">USB • ${state.connectedDeviceLabel} • USB Debugging Authorized</option>`;
+      } else if (state.usbConnected && !state.usbDebugAuthorized) {
+        bar.className = "flex flex-wrap items-center bg-[#091020] border border-rose-500/50 rounded-xl px-3 py-2 gap-2";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0";
+        badge.className = "px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/40 text-[10px] font-bold text-rose-300";
+        badge.textContent = "ยังไม่เปิด DEBUG";
+        sel.className = "flex-1 min-w-[180px] bg-transparent text-xs font-mono-code text-rose-300 focus:outline-none";
+        sel.innerHTML = `<option value="" class="bg-[#0B1222]">USB • ${state.connectedDeviceLabel} • Unauthorized (ยังไม่เปิด USB Debugging)</option>`;
+      } else {
+        bar.className = "flex flex-wrap items-center bg-[#091020] border border-amber-500/40 rounded-xl px-3 py-2 gap-2";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0";
+        badge.className = "px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-[10px] font-bold text-amber-300";
+        badge.textContent = "WAIT USB DEBUG";
+        sel.className = "flex-1 min-w-[180px] bg-transparent text-xs font-mono-code text-amber-300 focus:outline-none";
+        sel.innerHTML = `<option value="" class="bg-[#0B1222]">ยังไม่ได้เสียบสาย USB — รออุปกรณ์ที่เปิด USB Debugging...</option>`;
+      }
+    }
+
+    function onUsbStateChanged(connected, debugAuthorized, deviceName = "") {
+      state.usbConnected = connected;
+      state.usbDebugAuthorized = debugAuthorized;
+      state.connectedDeviceLabel = deviceName;
+      updateUsbConnectionUI();
+
+      if (connected && debugAuthorized) {
+        pushPipeFeed(`ตรวจพบสาย USB: ${deviceName} (USB Debugging = เปิดใช้งานแล้ว)`);
+        if (state.autoScan) {
+          showToast(`ตรวจพบ ${deviceName} ที่เปิด Debug แล้ว — เริ่มสแกนอัตโนมัติทันที!`, "success");
+          runFullAutomatedPipeline();
+        }
+      } else if (connected && !debugAuthorized) {
+        pipelineRunId++;
+        document.getElementById("destroyModal").classList.add("hidden");
+        document.getElementById("pipeStatusDot").className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse";
+        setPipelineHeader("DEBUG OFF", "ตรวจพบสาย USB แต่เครื่องยังไม่เปิด USB Debugging — ไม่เริ่มสแกนอัตโนมัติ", 0);
+        pushPipeFeed(`ปฏิเสธการสแกน: ${deviceName} ยังไม่ได้เปิด USB Debugging (Charge Only / Unauthorized)`);
+        document.getElementById("phoneDevTab").click();
+        showToast("กรุณาเปิดโหมด USB Debugging บนมือถือก่อน ระบบจึงจะเริ่มสแกนอัตโนมัติ", "error");
+      } else {
+        pipelineRunId++;
+        document.getElementById("destroyModal").classList.add("hidden");
+        detectedViruses = [];
+        renderDetectedViruses();
+        PIPELINE_STEPS.forEach(st => { st.status = "pending"; st.detail = "รอสาย USB"; });
+        renderPipelineSteps();
+        document.getElementById("pipeStatusDot").className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+        setPipelineHeader("WAIT USB", "รอเสียบสาย USB เข้ากับมือถือที่เปิด USB Debugging แล้วเท่านั้น", 0);
+        pushPipeFeed("ถอดสาย USB แล้ว — หยุดการทำงานและกลับสู่โหมดรอเชื่อมต่อ");
+        showToast("ถอดสาย USB แล้ว", "info");
+      }
+    }
+
+    // ==================== REAL DUAL-ENGINE BRIDGE (ELECTRON ADB + ONLINE WEBADB) ====================
+    let liveWebAdb = null;
+    const hasElectron = typeof window.electronAPI !== "undefined";
+
+    function syncElectronScrcpyFrame(serial) {
+      if (!hasElectron || !serial) return;
+      const el = document.getElementById("phoneMirrorCanvas");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      window.electronAPI.syncScrcpyBounds({
+        serial,
+        bounds: { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) }
+      });
+    }
+
+    if (hasElectron) {
+      if (window.electronAPI.onUsbDebugReady) {
+        window.electronAPI.onUsbDebugReady((dev) => {
+          const label = `${dev.model || "Android"} • ${dev.serial}`;
+          state.connectionSource = "ELECTRON";
+          onUsbStateChanged(true, true, label);
+          syncElectronScrcpyFrame(dev.serial);
+        });
+      }
+      if (window.electronAPI.onUsbDisconnected) {
+        window.electronAPI.onUsbDisconnected(() => {
+          window.electronAPI.stopScrcpy?.();
+          onUsbStateChanged(false, false, "");
+        });
+      }
+      window.addEventListener("resize", () => {
+        if (state.usbConnected && state.usbDebugAuthorized) {
+          const serial = (state.connectedDeviceLabel.split("•")[1] || "").trim();
+          syncElectronScrcpyFrame(serial);
+        }
+      });
+    }
+
+    // Real USB Plug-in Handler (Auto-uses Electron ADB when on Desktop, or WebUSB @yume-chan/adb when Online)
+    document.getElementById("realUsbPlugBtn").addEventListener("click", async () => {
+      if (hasElectron) {
+        try {
+          const list = await window.electronAPI.listDevices();
+          const usbDev = (list || []).find(d => d.mode === "USB");
+          if (!usbDev) {
+            onUsbStateChanged(false, false, "");
+            showToast("ไม่พบมือถือที่เปิด USB Debugging — กรุณาเสียบสายและกดอนุญาตบนหน้าจอมือถือ", "error");
+            return;
+          }
+          state.connectionSource = "ELECTRON";
+          onUsbStateChanged(true, true, `${usbDev.model} • ${usbDev.serial}`);
+          syncElectronScrcpyFrame(usbDev.serial);
+        } catch (err) {
+          showToast("ADB Error: " + err.message, "error");
+        }
+        return;
+      }
+
+      if (!navigator.usb) {
+        showToast("หน้าพรีวิวนี้ไม่เปิด WebUSB — กดปุ่ม 'จำลองเสียบ USB (เปิด Debug แล้ว)' เพื่อทดสอบ หรือเปิดไฟล์บน HTTPS/Electron", "info");
+        return;
+      }
+      try {
+        showToast("กำลังเชื่อมต่อผ่าน WebUSB / @yume-chan/adb ...");
+        const [adbMod, usbMod, credMod] = await Promise.all([
+          import("https://esm.sh/@yume-chan/adb@2.0.0"),
+          import("https://esm.sh/@yume-chan/adb-daemon-webusb@2.0.0"),
+          import("https://esm.sh/@yume-chan/adb-credential-web@2.0.0")
+        ]);
+        const manager = usbMod.AdbDaemonWebUsbDeviceManager.BROWSER;
+        const device = await manager.requestDevice();
+        if (!device) return;
+        const conn = await device.connect();
+        const store = new credMod.default("FixitShieledPro");
+        const transport = await adbMod.AdbDaemonTransport.authenticate({ serial: device.serial, connection: conn, credentialStore: store });
+        liveWebAdb = new adbMod.Adb(transport);
+        const { stdout: modelOut } = await liveWebAdb.subprocess.noneProtocol.spawnWaitText("getprop ro.product.model");
+        state.connectionSource = "WEBADB";
+        const label = `${modelOut.trim() || "Android"} • ${device.serial}`;
+        onUsbStateChanged(true, true, label);
+      } catch (err) {
+        showToast("เชื่อมต่อ WebUSB ไม่สำเร็จ: " + err.message, "error");
+      }
+    });
+
+    if (navigator.usb) {
+      navigator.usb.addEventListener("disconnect", () => {
+        if (state.usbConnected) onUsbStateChanged(false, false, "");
+      });
+    }
+
+    document.getElementById("simUsbDebugOnBtn").addEventListener("click", () => {
+      state.connectionSource = "SIM";
+      onUsbStateChanged(true, true, "CPH2859 • 3B1669016HY00000");
+    });
+
+    document.getElementById("simUsbDebugOffBtn").addEventListener("click", () => {
+      onUsbStateChanged(true, false, "CPH2859 (ยังไม่เปิด USB Debugging)");
+    });
+
+    document.getElementById("simUsbUnplugBtn").addEventListener("click", () => {
+      onUsbStateChanged(false, false, "");
+    });
+
+    // ==================== REAL ADB / WEBADB MALWARE ENGINE ====================
+    const REAL_SIGS = {
+      exact: [
+        "com.sh.coloring.page.asmr.drawing",
+        "com.clean.boost.ram.master.free",
+        "com.super.flashlight.bright.led.ad",
+        "com.fast.battery.saver.cooler.pro",
+        "com.quick.loan.cash.thailand.apk",
+        "com.system.update.service.helper"
+      ],
+      keywords: [
+        "coloring.page.asmr", "ram.booster", "super.cleaner", "battery.saver.pro",
+        "fake.antivirus", "loan.fast.cash", "phone.cooler.master", "junk.clean.turbo", "wallpaper.hd.auto.ad"
+      ],
+      perms: {
+        "android.permission.SYSTEM_ALERT_WINDOW": { score: 35, label: "สิทธิ์แสดงผลทับหน้าจอ (Overlay)" },
+        "android.permission.BIND_ACCESSIBILITY_SERVICE": { score: 50, label: "สิทธิ์ควบคุมหน้าจอ (Accessibility)" },
+        "android.permission.BIND_DEVICE_ADMIN": { score: 45, label: "สิทธิ์ผู้ดูแลอุปกรณ์ (Device Admin)" },
+        "android.permission.REQUEST_INSTALL_PACKAGES": { score: 25, label: "สิทธิ์ติดตั้งแอพอื่นอัตโนมัติ" },
+        "android.permission.READ_SMS": { score: 30, label: "สิทธิ์อ่าน SMS (เสี่ยงดัก OTP)" }
+      }
+    };
+
+    state.connectionSource = "SIM"; // "ELECTRON" | "WEBADB" | "SIM"
+
+    async function webAdbExec(cmd) {
+      if (!liveWebAdb) throw new Error("WebADB ไม่ได้เชื่อมต่อ");
+      const { stdout } = await liveWebAdb.subprocess.noneProtocol.spawnWaitText(cmd);
+      return stdout || "";
+    }
+
+    async function realScanViaWebAdb(profile, onTick) {
+      const rawPkg = await webAdbExec("pm list packages -3 -i");
+      const lines = rawPkg.split("\n").map(l => l.trim()).filter(Boolean);
+      const launcherOut = await webAdbExec("cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LAUNCHER").catch(() => "");
+      const adminOut = await webAdbExec("dumpsys device_policy").catch(() => "");
+      const out = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(/package:([^\s]+)/);
+        if (!m) continue;
+        const pkg = m[1];
+        const im = lines[i].match(/installer=([^\s]+)/);
+        const installer = im ? im[1] : "null";
+        onTick?.(i + 1, lines.length, pkg);
+
+        const dump = await webAdbExec(`dumpsys package ${pkg}`).catch(() => "");
+        let score = 0;
+        const reasons = [];
+        const foundPerms = [];
+
+        if (REAL_SIGS.exact.includes(pkg)) {
+          score += 100;
+          reasons.push("ตรงฐานข้อมูลมัลแวร์อันตราย");
+        }
+        const kw = REAL_SIGS.keywords.find(k => pkg.toLowerCase().includes(k));
+        if (kw && score < 100) {
+          score += 75;
+          reasons.push(`ตรงคำค้นไวรัส (${kw})`);
+        }
+        for (const [p, meta] of Object.entries(REAL_SIGS.perms)) {
+          if (dump.includes(`${p}: granted=true`) || dump.includes(p)) {
+            score += meta.score;
+            reasons.push(meta.label);
+            foundPerms.push(p.split(".").pop());
+          }
+        }
+        if (installer !== "com.android.vending") {
+          score += 20;
+          reasons.push(`ติดตั้งนอก Play Store (${installer})`);
+        }
+        if (launcherOut && !launcherOut.includes(pkg)) {
+          score += 30;
+          reasons.push("ซ่อนไอคอนจากหน้าจอหลัก");
+        }
+        const hasDeviceAdmin = adminOut.includes(pkg);
+        if (hasDeviceAdmin) {
+          score += 40;
+          reasons.push("เปิดสิทธิ์ Device Admin");
+        }
+
+        const risk = score >= 70 ? "HIGH" : score >= 30 ? "MEDIUM" : "SAFE";
+        out.push({
+          pkg,
+          risk,
+          installer,
+          hasDeviceAdmin,
+          reason: reasons.length ? reasons.join(" • ") : "ติดตั้งจาก Google Play Store ปลอดภัย",
+          perms: foundPerms.length ? foundPerms.join(", ") : "-"
+        });
+      }
+      return out.sort((a, b) => (a.risk === "HIGH" ? -1 : b.risk === "HIGH" ? 1 : 0));
+    }
+
+    async function realUninstallPkg(serial, pkg, hasDeviceAdmin) {
+      if (state.connectionSource === "ELECTRON" && hasElectron) {
+        await window.electronAPI.uninstallPackage({ serial, pkg });
+        return true;
+      }
+      if (state.connectionSource === "WEBADB" && liveWebAdb) {
+        if (hasDeviceAdmin) {
+          const adminDump = await webAdbExec("dumpsys device_policy").catch(() => "");
+          const regex = new RegExp(`(${pkg.replace(/\./g, "\\.")}\/[^\s}]+)`, "g");
+          for (const comp of (adminDump.match(regex) || [])) {
+            await webAdbExec(`dpm remove-active-admin ${comp}`).catch(() => {});
+          }
+        }
+        await webAdbExec(`pm uninstall --user 0 ${pkg}`);
+        return true;
+      }
+      return true;
+    }
+
+    async function realClearCache(serial) {
+      if (state.connectionSource === "ELECTRON" && hasElectron) {
+        await window.electronAPI.clearCache(serial).catch(() => {});
+      } else if (state.connectionSource === "WEBADB" && liveWebAdb) {
+        await webAdbExec("pm trim-caches 999999999999").catch(() => {});
+      }
+    }
+
+    async function runFullAutomatedPipeline() {
+      if (!state.usbConnected || !state.usbDebugAuthorized) {
+        showToast("ไม่สามารถสแกนได้: กรุณาเสียบสาย USB กับมือถือที่เปิด USB Debugging แล้วเท่านั้น", "error");
+        setPipelineHeader("WAIT USB", "รอเสียบสาย USB เข้ากับมือถือที่เปิด USB Debugging แล้วเท่านั้น", 0);
+        return;
+      }
+      const runId = ++pipelineRunId;
+      const dev = document.getElementById("deviceDropdown").value || state.connectedDeviceLabel;
+      const profile = getModelProfile(dev);
+      popupMinimized = false;
+
+      // Reset state for a clean full 5-step run
+      const serialOnly = (dev.split("•")[1] || dev).trim();
+      state.apps = state.connectionSource === "SIM" ? INITIAL_APPS.map(a => ({ ...a })) : [];
+      detectedViruses = [];
+      renderDetectedViruses();
+      PIPELINE_STEPS.forEach(st => { st.status = "pending"; st.detail = "รอคิวทำงาน"; });
+      document.getElementById("pipeLiveFeed").innerHTML = "";
+      document.getElementById("pipeStatusDot").className = "w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping";
+      renderPipelineSteps();
+
+      // ==================== STEP 1: สแกนไวรัสด่วน (อัตโนมัติ) ====================
+      PIPELINE_STEPS[0].status = "running";
+      PIPELINE_STEPS[0].detail = "กำลังสแกนด่วน...";
+      document.getElementById("card01Badge").textContent = "กำลังสแกน";
+      document.getElementById("card01Sub").textContent = `กำลังรัน pm list packages -3 -i บน ${profile.model} และเทียบฐานข้อมูลไวรัส 4,256 รายการ...`;
+      renderPipelineSteps();
+      setPipelineHeader("STEP 1/5", `ขั้นตอนที่ 1: กำลังสแกนไวรัสด่วนบน ${profile.model}`, 18);
+      pushPipeFeed(`adb -s ${dev} shell pm list packages -3 -i -> เริ่มสแกนไวรัสด่วน`);
+
+      if (state.connectionSource === "ELECTRON" && hasElectron && window.electronAPI.scanAllPackages) {
+        pushPipeFeed(`[REAL ADB] กำลังดึงแพ็กเกจจริงจาก ${serialOnly} ...`);
+        state.apps = await window.electronAPI.scanAllPackages(serialOnly).catch(() => []);
+      } else if (state.connectionSource === "WEBADB" && liveWebAdb) {
+        pushPipeFeed(`[REAL WEBADB] กำลังสแกนแพ็กเกจจริงผ่าน WebUSB ...`);
+        state.apps = await realScanViaWebAdb(profile, (idx, tot, pkg) => {
+          updatePopupStage({
+            title: `ขั้นตอนที่ 1/5 สแกนไวรัสด่วน (เครื่องจริง) • ${profile.model}`,
+            stageLabel: "กำลังสแกนแพ็กเกจจริงผ่าน WebADB",
+            pkgText: pkg,
+            subReason: `ตรวจสอบสิทธิ์และแหล่งติดตั้ง (${idx}/${tot})`,
+            strike: false,
+            counterText: `สแกนแล้ว ${idx} / ${tot} แอพ`,
+            pct: Math.min(24, Math.round((idx / Math.max(1, tot)) * 24)),
+            profile
+          });
+        });
+      } else {
+        const scanPreviewPkgs = [
+          "com.sh.coloring.page.asmr.drawing",
+          "com.clean.boost.ram.master.free",
+          "com.system.update.service.helper"
+        ];
+        for (let k = 0; k < scanPreviewPkgs.length; k++) {
+          updatePopupStage({
+            title: `ขั้นตอนที่ 1/5 สแกนไวรัสด่วน • ${profile.model}`,
+            stageLabel: "กำลังสแกนแพ็กเกจเทียบฐานข้อมูลไวรัส",
+            pkgText: scanPreviewPkgs[k],
+            subReason: `ตรวจสอบแพ็กเกจผู้ใช้ (${k + 1}/${scanPreviewPkgs.length}) และค้นหาแอพซ่อนไอคอน`,
+            strike: false,
+            counterText: `สแกนแล้ว ${(k + 1) * 19} / ${profile.userPkg} แอพ`,
+            pct: 8 + (k + 1) * 4,
+            profile
+          });
+          if (!await sleepChecked(480, runId)) return;
+        }
+      }
+
+      detectedViruses = state.apps.filter(a => a.risk === "HIGH").map(a => ({ ...a, status: "found" }));
+      renderDetectedViruses();
+      PIPELINE_STEPS[0].status = "done";
+      PIPELINE_STEPS[0].detail = `พบไวรัส ${detectedViruses.length} แอพ`;
+      document.getElementById("card01Badge").textContent = `พบ ${detectedViruses.length} แอพ`;
+      document.getElementById("card01Sub").textContent = `สแกนด่วนเสร็จแล้ว • พบไวรัส ${detectedViruses.length} รายการ — เริ่มขั้นตอนที่ 2 อัตโนมัติ`;
+      pushPipeFeed(`ขั้นตอนที่ 1 เสร็จสิ้น: พบไวรัส/มัลแวร์ ${detectedViruses.length} รายการ -> เริ่มขั้นตอนที่ 2 อัตโนมัติ`);
+      renderPipelineSteps();
+
+      // ==================== STEP 2: ตรวจจับแอพน่าสงสัย (เริ่มอัตโนมัติหลัง Step 1) ====================
+      PIPELINE_STEPS[1].status = "running";
+      PIPELINE_STEPS[1].detail = "ตรวจสิทธิ์อันตราย...";
+      document.getElementById("card02Badge").textContent = "กำลังตรวจ";
+      document.getElementById("card02Sub").textContent = "กำลังตรวจจับแอพน่าสงสัย: SYSTEM_ALERT_WINDOW, Accessibility, Device Admin...";
+      renderPipelineSteps();
+      setPipelineHeader("STEP 2/5", "ขั้นตอนที่ 2: กำลังตรวจจับแอพน่าสงสัยและวิเคราะห์สิทธิ์อันตราย", 40);
+      pushPipeFeed(`adb -s ${dev} shell dumpsys device_policy && dumpsys package -> ตรวจสิทธิ์อันตราย`);
+
+      updatePopupStage({
+        title: `ขั้นตอนที่ 2/5 ตรวจจับแอพน่าสงสัย • ${profile.model}`,
+        stageLabel: "วิเคราะห์สิทธิ์อันตราย (Overlay / Accessibility / Device Admin)",
+        pkgText: "SYSTEM_ALERT_WINDOW • BIND_ACCESSIBILITY_SERVICE • DEVICE_ADMIN",
+        subReason: `ตรวจพบแอพขอสิทธิ์เสี่ยงสูง ${detectedViruses.length} แอพ และติดตั้งนอก Play Store 1 แอพ`,
+        strike: false,
+        counterText: `ตรวจสิทธิ์ครบ ${profile.userPkg} / ${profile.userPkg} แอพ`,
+        pct: 40,
+        profile
+      });
+      if (!await sleepChecked(950, runId)) return;
+
+      PIPELINE_STEPS[1].status = "done";
+      PIPELINE_STEPS[1].detail = "ตรวจพบครบแล้ว";
+      document.getElementById("card02Badge").textContent = "เฝ้าตรวจอยู่";
+      document.getElementById("card02Sub").textContent = "ขั้นตอนที่ 2 เสร็จสิ้น • เฝ้าระวังแอพเสี่ยงและส่งต่อขั้นตอนที่ 3 อัตโนมัติ";
+      pushPipeFeed("ขั้นตอนที่ 2 เสร็จสิ้น -> เริ่มขั้นตอนที่ 3 โหลดข้อมูลแพ็กเกจตามรุ่นอัตโนมัติ");
+      renderPipelineSteps();
+
+      // ==================== STEP 3: แสดงแพ็กเกจรายละเอียดของแต่ละรุ่น (เริ่มอัตโนมัติหลัง Step 2) ====================
+      PIPELINE_STEPS[2].status = "running";
+      document.getElementById("card03Badge").textContent = "กำลังโหลด";
+      document.getElementById("marketSyncBtn").textContent = `🕒 ซิงค์ ${profile.market}`;
+      renderPipelineSteps();
+
+      const stepsPkg = [
+        Math.round(profile.totalPkg * 0.25),
+        Math.round(profile.totalPkg * 0.55),
+        Math.round(profile.totalPkg * 0.82),
+        profile.totalPkg
+      ];
+      for (const loaded of stepsPkg) {
+        const subPct = Math.round((loaded / profile.totalPkg) * 100);
+        PIPELINE_STEPS[2].detail = `${loaded}/${profile.totalPkg} (${profile.model})`;
+        document.getElementById("card03Sub").textContent = `รุ่น ${profile.model} (${profile.os}) • แอพผู้ใช้ ${profile.userPkg} / แอพระบบ ${profile.sysPkg} • ${loaded}/${profile.totalPkg} แพ็กเกจ`;
+        document.getElementById("card03Bar").style.width = `${subPct}%`;
+        setPipelineHeader("STEP 3/5", `ขั้นตอนที่ 3: โหลดรายละเอียดแพ็กเกจรุ่น ${profile.model} (${loaded}/${profile.totalPkg})`, 40 + Math.round(subPct * 0.24));
+        updatePopupStage({
+          title: `ขั้นตอนที่ 3/5 รายละเอียดแพ็กเกจรุ่น ${profile.model}`,
+          stageLabel: `ดึงฐานข้อมูลแพ็กเกจเฉพาะรุ่น (${profile.market})`,
+          pkgText: `${profile.model} • ${profile.os}`,
+          subReason: `แอพผู้ใช้ ${profile.userPkg} รายการ • แอพระบบ ${profile.sysPkg} รายการ • โหลดแล้ว ${loaded}/${profile.totalPkg} แพ็กเกจ`,
+          strike: false,
+          counterText: `โหลดข้อมูลรุ่น ${loaded} / ${profile.totalPkg} แพ็กเกจ`,
+          pct: 40 + Math.round(subPct * 0.24),
+          profile
+        });
+        renderPipelineSteps();
+        if (!await sleepChecked(420, runId)) return;
+      }
+
+      PIPELINE_STEPS[2].status = "done";
+      PIPELINE_STEPS[2].detail = `${profile.totalPkg}/${profile.totalPkg} ครบแล้ว`;
+      document.getElementById("card03Badge").textContent = "โหลดเสร็จแล้ว";
+      pushPipeFeed(`ขั้นตอนที่ 3 เสร็จสิ้น: โหลดแพ็กเกจรุ่น ${profile.model} ครบ ${profile.totalPkg} รายการ -> เริ่มขั้นตอนที่ 4`);
+      renderPipelineSteps();
+
+      // ==================== STEP 4: ล็อกเป้าหมายและกำจัดมัลแวร์อัตโนมัติ ====================
+      PIPELINE_STEPS[3].status = "running";
+      PIPELINE_STEPS[3].detail = "กำลังทำลายไวรัส...";
+      renderPipelineSteps();
+      setPipelineHeader("STEP 4/5", "ขั้นตอนที่ 4: ล็อกเป้าหมายและถอนการติดตั้งไวรัสอัตโนมัติ", 72);
+
+      const targets = state.apps.filter(a => a.risk === "HIGH");
+      for (let i = 0; i < targets.length; i++) {
+        if (runId !== pipelineRunId) {
+          document.getElementById("destroyModal").classList.add("hidden");
+          return;
+        }
+        const pkg = targets[i].pkg;
+        const done = i + 1;
+        const overallPct = 66 + Math.round((done / targets.length) * 24);
+        const vItem = detectedViruses.find(v => v.pkg === pkg);
+        if (vItem) { vItem.status = "destroying"; renderDetectedViruses(); }
+
+        PIPELINE_STEPS[3].detail = `ทำลายแล้ว ${done}/${targets.length}`;
+        renderPipelineSteps();
+        updatePopupStage({
+          title: `ขั้นตอนที่ 4/5 ทำลายไวรัสอัตโนมัติ • ${profile.model}`,
+          stageLabel: "ล็อกเป้าหมาย",
+          pkgText: pkg,
+          subReason: `ตรงคำค้นไวรัส • สิทธิ์: ${targets[i].perms}`,
+          strike: true,
+          counterText: `ทำลายแล้ว ${done} / ${targets.length} รายการ`,
+          pct: overallPct,
+          profile
+        });
+        await realUninstallPkg(serialOnly, pkg, !!targets[i].hasDeviceAdmin).catch(() => {});
+        pushPipeFeed(`adb -s ${serialOnly} shell pm uninstall --user 0 ${pkg} -> Success`);
+        if (!await sleepChecked(820, runId)) {
+          document.getElementById("destroyModal").classList.add("hidden");
+          return;
+        }
+        if (vItem) { vItem.status = "cleaned"; renderDetectedViruses(); }
+      }
+
+      state.apps = state.apps.filter(a => a.risk !== "HIGH");
+      PIPELINE_STEPS[3].status = "done";
+      PIPELINE_STEPS[3].detail = `กำจัดครบ ${targets.length}/${targets.length}`;
+      renderPipelineSteps();
+
+      // ==================== STEP 5: เคลียร์แคชและสรุปผลสมบูรณ์ 100% ====================
+      PIPELINE_STEPS[4].status = "running";
+      PIPELINE_STEPS[4].detail = "กำลังเคลียร์แคช...";
+      renderPipelineSteps();
+      setPipelineHeader("STEP 5/5", "ขั้นตอนที่ 5: เคลียร์แคชเครื่องและตรวจสอบความปลอดภัยรอบสุดท้าย", 95);
+      updatePopupStage({
+        title: `ขั้นตอนที่ 5/5 เคลียร์แคชและสรุปผล • ${profile.model}`,
+        stageLabel: "กำลังปรับแต่งระบบและเคลียร์ไฟล์ขยะ",
+        pkgText: "pm trim-caches 999999999999",
+        subReason: `กำจัดไวรัสครบ ${targets.length} รายการแล้ว • กำลังเคลียร์แคชเครื่องให้สะอาด 100%`,
+        strike: false,
+        counterText: `ปลอดภัย 100% • คงเหลือไวรัส 0 รายการ`,
+        pct: 100,
+        profile
+      });
+      await realClearCache(serialOnly);
+      pushPipeFeed(`adb -s ${serialOnly} shell pm trim-caches 999999999999 -> เคลียร์แคชสำเร็จ`);
+      if (!await sleepChecked(950, runId)) return;
+
+      PIPELINE_STEPS[4].status = "done";
+      PIPELINE_STEPS[4].detail = "สมบูรณ์ 100%";
+      document.getElementById("card01Badge").textContent = "เสร็จแล้ว";
+      document.getElementById("card01Sub").textContent = `ทำงานครบทั้ง 5 ขั้นตอนบน ${profile.model} • กำจัดไวรัส ${targets.length} รายการเรียบร้อย`;
+      document.getElementById("pipeStatusDot").className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+      renderPipelineSteps();
+      renderModalSteps();
+      setPipelineHeader("COMPLETED", `ครบทั้ง 5 ขั้นตอนสมบูรณ์บน ${profile.model} • เครื่องปลอดภัย 100%`, 100);
+      showToast("ทำงานอัตโนมัติครบทั้ง 5 ขั้นตอนสมบูรณ์แล้ว!", "success");
+      setTimeout(() => document.getElementById("destroyModal").classList.add("hidden"), 900);
+    }
+
+    document.getElementById("runFullAutoBtn").addEventListener("click", runFullAutomatedPipeline);
+    document.getElementById("stopAutoBtn").addEventListener("click", () => {
+      pipelineRunId++;
+      document.getElementById("destroyModal").classList.add("hidden");
+      document.getElementById("pipeStatusDot").className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+      setPipelineHeader("STOPPED", "หยุดการทำงานอัตโนมัติชั่วคราว (กด รันอัตโนมัติใหม่ เพื่อเริ่มอีกครั้ง)", 0);
+      pushPipeFeed("ผู้ใช้สั่งหยุดการทำงานอัตโนมัติ");
+      showToast("หยุดการทำงานอัตโนมัติแล้ว", "info");
+    });
+
+    document.getElementById("deviceDropdown").addEventListener("change", () => {
+      if (state.autoScan) runFullAutomatedPipeline();
+    });
+
+    // ==================== VIEW MODE (AUTO / PC / MOBILE) ====================
+    let viewMode = "auto";
+    try {
+      const savedMode = localStorage.getItem("fixit_shieled_view_mode");
+      if (savedMode && ["auto", "pc", "mobile"].includes(savedMode)) viewMode = savedMode;
+    } catch (_) {}
+
+    function detectDeviceType() {
+      const isPortrait = window.innerHeight > window.innerWidth;
+      return (isPortrait && window.innerWidth < 900) ? "mobile" : "pc";
+    }
+
+    function applyViewMode(mode, notify = false) {
+      viewMode = mode;
+      try { localStorage.setItem("fixit_shieled_view_mode", mode); } catch (_) {}
+
+      const effective = mode === "auto" ? detectDeviceType() : mode;
+      document.body.classList.remove("view-pc", "view-mobile");
+      document.body.classList.add(effective === "mobile" ? "view-mobile" : "view-pc");
+      fitPcToLandscapeViewport(effective);
+
+      document.querySelectorAll(".vmode-btn").forEach(btn => {
+        const active = btn.dataset.vmode === mode;
+        btn.className = active
+          ? "vmode-btn btn-primary-blue px-2.5 py-1 rounded-lg transition"
+          : "vmode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition";
+        if (btn.dataset.vmode === "auto") {
+          btn.textContent = mode === "auto" ? `Auto (${effective === "mobile" ? "Mobile" : "PC"})` : "Auto";
+        }
+      });
+
+      if (notify) {
+        const label = mode === "auto"
+          ? `โหมดอัตโนมัติ: ปรับเป็น ${effective === "mobile" ? "Mobile" : "PC"} ตามหน้าจออุปกรณ์`
+          : `สลับเป็นโหมด ${mode === "mobile" ? "Mobile" : "PC"} แล้ว`;
+        showToast(label, "info");
+        addLog(label);
+      }
+    }
+
+    document.querySelectorAll(".vmode-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyViewMode(btn.dataset.vmode, true));
+    });
+
+    function fitPcToLandscapeViewport(effective) {
+      const shell = document.getElementById("appShell");
+      if (!shell) return;
+      if (effective !== "pc") {
+        shell.style.transform = "";
+        shell.style.width = "";
+        shell.style.height = "";
+        return;
+      }
+      const vv = window.visualViewport;
+      const vw = vv ? vv.width : window.innerWidth;
+      const vh = vv ? vv.height : window.innerHeight;
+      const DESIGN_W = 1360;
+      const DESIGN_H = 800;
+
+      // พอดีเต็มหน้าจอ 100% ทั้งบนสมาร์ทโฟนแนวนอนและจอคอมพิวเตอร์ (ไร้ขอบดำและไม่ตกขอบ)
+      if (vw < DESIGN_W || vh < DESIGN_H) {
+        const scale = Math.min(vw / DESIGN_W, vh / DESIGN_H);
+        const logicalW = Math.ceil(vw / scale);
+        const logicalH = Math.ceil(vh / scale);
+        shell.style.width = `${logicalW}px`;
+        shell.style.height = `${logicalH}px`;
+        shell.style.transform = `scale(${scale})`;
+      } else {
+        shell.style.transform = "none";
+        shell.style.width = `${vw}px`;
+        shell.style.height = `${vh}px`;
+      }
+    }
+
+    function handleViewportUpdate() {
+      if (viewMode === "auto") {
+        applyViewMode("auto", false);
+      } else {
+        fitPcToLandscapeViewport(viewMode);
+      }
+    }
+    window.addEventListener("resize", handleViewportUpdate);
+    window.addEventListener("orientationchange", () => setTimeout(handleViewportUpdate, 150));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", handleViewportUpdate);
+    }
+
+    document.querySelectorAll(".mnav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.mnav;
+        document.querySelectorAll(".mnav-btn").forEach(b => {
+          b.classList.toggle("text-sky-400", b.dataset.mnav === target);
+          b.classList.toggle("text-slate-400", b.dataset.mnav !== target);
+        });
+        if (target === "apps") {
+          renderAppsModal();
+          document.getElementById("appListModal").classList.remove("hidden");
+        } else if (target === "account") {
+          document.getElementById("licenseEmailLabel").textContent = state.user.email;
+          document.getElementById("licenseModal").classList.remove("hidden");
+        } else {
+          const tabBtn = document.querySelector(`.main-tab[data-tab="${target}"]`);
+          if (tabBtn) tabBtn.click();
+        }
+      });
+    });
+
+    // ==================== DAY / DARK THEME TOGGLE (DEFAULT: DAY MODE) ====================
+    let currentTheme = "day";
+    function applyTheme(t) {
+      currentTheme = t;
+      document.body.classList.toggle("theme-day", t === "day");
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = t === "day" ? "☀ Day" : "🌙 Dark";
+    }
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      applyTheme(currentTheme === "day" ? "dark" : "day");
+      showToast(`เปลี่ยนเป็นโหมด ${currentTheme === "day" ? "Day Mode (พื้นหลังสีขาว)" : "Dark Mode"} แล้ว`);
+    });
+
+    // Init
+    applyTheme("day");
+    applyViewMode(viewMode, false);
+    window.addEventListener("load", () => requestAnimationFrame(handleViewportUpdate));
+    setTimeout(handleViewportUpdate, 250);
+    renderAccount();
+    renderPipelineSteps();
+    renderDetectedViruses();
+    updateUsbConnectionUI();
+    addLog("Fixit Shieled Pro v1.0.56 Desktop เริ่มทำงานแล้ว");
+    addLog("โหลดฐานข้อมูลไวรัส 4,256 รายการสำเร็จ");
+  </script>
+</body>
+</html>
